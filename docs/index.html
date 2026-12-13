@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BeagleDB — Client Database Multi-Motore Gratuito per macOS</title>
+  <meta name="description" content="BeagleDB è un client database desktop gratuito, veloce e senza limiti per macOS: MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con Export/Import Excel e Parquet, Tunnel SSH2 e modalità Web/Tailscale." />
+  <link rel="icon" type="image/png" href="./assets/beagledb-icon.png" />
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --bg-card: #131823;
+      --bg-elev: #181e2c;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #f1f5f9;
+      --text-sec: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #0a84ff;
+      --accent-glow: rgba(10, 132, 255, 0.28);
+      --green: #22c55e;
+      --gold: #ffc439;
+      --navy: #003087;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(10, 132, 255, 0.18), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(16px);
+      background: rgba(11, 14, 20, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .brand img { width: 34px; height: 34px; border-radius: 9px; }
+    .brand span.accent { color: var(--accent); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--text-sec);
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .lang-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--bg-elev); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14.5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 26px var(--accent-glow);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-secondary {
+      background: var(--bg-card);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--bg-elev); }
+    .btn-paypal {
+      background: var(--gold);
+      color: var(--navy);
+      font-weight: 800;
+      box-shadow: 0 6px 20px rgba(255, 196, 57, 0.22);
+    }
+    .btn-paypal:hover { filter: brightness(1.05); }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 44px;
+      text-align: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.32);
+      color: #4ade80;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .hero-icon {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 820px;
+      margin: 0 auto 16px;
+    }
+    .hero-sub {
+      font-size: clamp(15.5px, 2vw, 18.5px);
+      color: var(--text-sec);
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .hero-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* Engines Strip */
+    .engines {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 30px auto 44px;
+    }
+    .engine-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    /* Showcase */
+    .showcase {
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+    }
+    .shot-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .shot-tab {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-sec);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .shot-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .shot-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0d1017;
+    }
+    .shot-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Sections */
+    section { padding: 64px 0; }
+    .sec-title {
+      text-align: center;
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--text-sec);
+      max-width: 620px;
+      margin: 0 auto 38px;
+      font-size: 15px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .card-ico {
+      font-size: 22px;
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .card p { font-size: 13.5px; color: var(--text-sec); }
+
+    /* Gatekeeper tip */
+    .tip-box {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 22px 26px;
+    }
+    .tip-box h3 { font-size: 16px; margin-bottom: 8px; color: #7dd3fc; }
+    .tip-box ol { padding-left: 20px; color: var(--text-sec); font-size: 14px; }
+    .tip-box li { margin-bottom: 6px; }
+    .tip-box code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+      color: #e2e8f0;
+    }
+
+    /* Donation & Community Banner */
+    .donate-banner {
+      background: linear-gradient(135deg, rgba(0, 112, 186, 0.16) 0%, rgba(255, 196, 57, 0.12) 100%);
+      border: 1px solid rgba(255, 196, 57, 0.38);
+      border-radius: 18px;
+      padding: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .donate-text { max-width: 560px; }
+    .donate-text h2 { font-size: 24px; font-weight: 800; margin-bottom: 8px; }
+    .donate-text p { color: var(--text-sec); font-size: 14.5px; }
+    .donate-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .amt-group {
+      display: inline-flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .amt-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-sec);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .amt-btn.active { background: var(--accent); color: #fff; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+    }
+    footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin-bottom: 10px; }
+    footer a:hover { color: #fff; }
+
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      .donate-banner { padding: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="./assets/beagledb-icon.png" alt="BeagleDB" />
+        <span>Beagle<span class="accent">DB</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" data-i18n="nav_features">Funzionalità</a>
+        <a href="#install" data-i18n="nav_install">Installazione</a>
+        <a href="./BeagleDB-Manual.html" data-i18n="nav_manual">Manuale</a>
+        <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" data-i18n="nav_forum">Community &amp; Forum</a>
+        <a href="#support" data-i18n="nav_support">Supporta</a>
+      </div>
+      <div class="nav-actions">
+        <button id="langToggle" class="lang-btn">EN</button>
+        <a id="navDownload" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;" data-i18n="nav_dl">Scarica</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge" data-i18n="hero_badge">100% Gratuito • Senza Abbonamenti • macOS Apple Silicon</div>
+        <div>
+          <img src="./assets/beagledb-icon.png" alt="BeagleDB Icon" class="hero-icon" />
+        </div>
+        <h1 data-i18n="hero_title">Il client database veloce e gratuito che conosci già.</h1>
+        <p class="hero-sub" data-i18n="hero_sub">
+          Gestisci MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con un'interfaccia nativa curata, Export/Import diretto Excel &amp; Parquet, tunnel SSH2 e accesso remoto Web/Tailscale.
+        </p>
+
+        <div class="hero-cta">
+          <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary">
+            ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">Scarica BeagleDB per macOS (.dmg)</span>
+          </a>
+          <a href="./BeagleDB-Manual.html" class="btn btn-secondary" data-i18n="btn_manual">📖 Manuale Online (IT / EN)</a>
+          <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_forum">💬 Community &amp; Forum</a>
+        </div>
+        <div id="releaseMeta" class="hero-meta" data-i18n="hero_meta">
+          Versione v1.0.0 • macOS Apple Silicon (ARM64) • Versione Windows in arrivo
+        </div>
+
+        <div class="engines">
+          <span class="engine-pill"><span class="dot" style="background:#38bdf8"></span>MySQL</span>
+          <span class="engine-pill"><span class="dot" style="background:#2dd4bf"></span>MariaDB</span>
+          <span class="engine-pill"><span class="dot" style="background:#60a5fa"></span>PostgreSQL</span>
+          <span class="engine-pill"><span class="dot" style="background:#a78bfa"></span>SQLite</span>
+          <span class="engine-pill"><span class="dot" style="background:#f87171"></span>SQL Server</span>
+          <span class="engine-pill"><span class="dot" style="background:#4ade80"></span>MongoDB</span>
+          <span class="engine-pill"><span class="dot" style="background:#fb923c"></span>Redis</span>
+        </div>
+
+        <div class="showcase">
+          <div class="shot-tabs">
+            <button class="shot-tab active" data-shot="./assets/01-workbench.png" data-i18n="tab_wb">Workbench &amp; Oggetti</button>
+            <button class="shot-tab" data-shot="./assets/05-data-grid.png" data-i18n="tab_grid">Griglia Dati &amp; Filtri</button>
+            <button class="shot-tab" data-shot="./assets/06-sql-editor.png" data-i18n="tab_sql">Editor SQL</button>
+            <button class="shot-tab" data-shot="./assets/07-table-designer.png" data-i18n="tab_design">Designer Tabelle</button>
+            <button class="shot-tab" data-shot="./assets/08-backup-import.png" data-i18n="tab_imp">Backup &amp; Import</button>
+          </div>
+          <div class="shot-frame">
+            <img id="shotImg" src="./assets/01-workbench.png" alt="BeagleDB Screenshot" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="sec-title" data-i18n="feat_title">Tutto quello che usi ogni giorno, senza blocchi.</h2>
+        <p class="sec-sub" data-i18n="feat_sub">
+          Progettato per lavorare su database enormi con milioni di righe, connessioni SSH multiple e flussi di lavoro rapidi.
+        </p>
+
+        <div class="grid-3">
+          <div class="card">
+            <span class="card-ico">📊</span>
+            <h3 data-i18n="f1_t">Export &amp; Import Wizard (10 Formati)</h3>
+            <p data-i18n="f1_d">Esporta e importa direttamente Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML e SQL — con creazione automatica di nuove tabelle e 6 modalità di import.</p>
+          </div>
+          <div class="card">
+            <span class="card-ico">⚡</span>
+            <h3 data-i18n="f2_t">Griglia Virtualizzata ad Alte Prestazioni</h3>
+            <p data-i18n="f2_d">Naviga tabelle da decine di milioni di righe a 60fps con paginazione Keyset, Filter Builder visuale, ordinamento multi-colonna, modifica inline e profiling rapido.</p>
+          </div>
+          <div class="card">
+            <span class="card-ico">🔐</span>
+            <h3 data-i18n="f3_t">Tunnel SSH2 &amp; Portachiavi macOS</h3>
+            <p data-i18n="f3_d">Password e passphrase cifrate nativamente nel Keychain macOS. Tunnel SSH2 con chiavi private, ssh-agent e riconnessione automatica dopo lo standby.</p>
+          </div>
+          <div class="card">
+            <span class="card-ico">🌐</span>
+            <h3 data-i18n="f4_t">Modalità Web / Tailscale Integrata</h3>
+            <p data-i18n="f4_d">Attiva il server Web con un clic nelle Impostazioni e comanda BeagleDB dal browser di qualsiasi PC, Mac o iPad sulla tua rete privata Tailscale, usando le chiavi SSH del tuo Mac.</p>
+          </div>
+          <div class="card">
+            <span class="card-ico">🔄</span>
+            <h3 data-i18n="f5_t">Migrazione Rapida da Navicat</h3>
+            <p data-i18n="f5_d">Importa le connessioni da file .ncx, rileva automaticamente le cartelle di query .sql già presenti sul tuo Mac ed esporta backup cifrati AES-256-GCM per il tuo team.</p>
+          </div>
+          <div class="card">
+            <span class="card-ico">🔔</span>
+            <h3 data-i18n="f6_t">Aggiornamenti Automatici &amp; Strumenti Pro</h3>
+            <p data-i18n="f6_d">Diagramma ER interattivo, Confronto &amp; Sincronizzazione struttura/dati, Monitor Server, Ricerca nel Database, Dizionario Dati e notifiche di nuova versione integrate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" style="padding-top: 20px;">
+      <div class="container">
+        <h2 class="sec-title" data-i18n="inst_title">Installazione su macOS</h2>
+        <p class="sec-sub" data-i18n="inst_sub">
+          Apri il file .dmg e trascina BeagleDB nella cartella Applicazioni.
+        </p>
+        <div class="tip-box">
+          <h3 data-i18n="gate_t">Nota al primo avvio (macOS Gatekeeper)</h3>
+          <ol>
+            <li data-i18n="gate_1">BeagleDB è un progetto indipendente gratuito non ancora firmato con certificato Apple Developer: al primo avvio macOS potrebbe mostrare un avviso di sicurezza.</li>
+            <li data-i18n="gate_2">Apri <strong>Impostazioni di Sistema → Privacy e sicurezza</strong>, scorri in fondo e clicca <strong>Apri comunque</strong> (oppure esegui da Terminale: <code>xattr -cr /Applications/BeagleDB.app</code>).</li>
+            <li data-i18n="gate_3">Tutti gli aggiornamenti futuri mantengono automaticamente intatte le tue connessioni, le password nel Portachiavi e le query salvate.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" style="padding-top: 20px;">
+      <div class="container">
+        <div class="donate-banner">
+          <div class="donate-text">
+            <h2 data-i18n="don_title">❤️ Supporta BeagleDB &amp; Unisciti alla Community</h2>
+            <p data-i18n="don_sub">
+              BeagleDB è gratuito e senza limitazioni. Se ti aiuta nel lavoro di tutti i giorni, supporta lo sviluppo e la versione Windows con una donazione libera su PayPal, oppure segui il progetto su GitHub (<strong>Watch → Releases &amp; Discussions</strong>) per ricevere le novità via email!
+            </p>
+          </div>
+          <div class="donate-controls">
+            <div class="amt-group">
+              <button class="amt-btn" data-amt="5">5 €</button>
+              <button class="amt-btn active" data-amt="10">10 €</button>
+              <button class="amt-btn" data-amt="25">25 €</button>
+              <button class="amt-btn" data-amt="" data-i18n="amt_custom">Libera</button>
+            </div>
+            <a id="paypalBtn" href="https://paypal.me/sidoti/10" target="_blank" rel="noopener" class="btn btn-paypal">
+              <span data-i18n="btn_paypal">Dona con</span> <i>Pay<span style="color:#0070ba">Pal</span></i>
+            </a>
+            <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_join_forum">
+              💬 Entra nel Forum
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="links">
+        <a href="https://github.com/ernestosidoti/beagledb" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/ernestosidoti/beagledb/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener">Forum &amp; Discussions</a>
+        <a href="./BeagleDB-Manual.html" data-i18n="nav_manual">Manuale</a>
+        <a href="https://paypal.me/sidoti/10" target="_blank" rel="noopener">PayPal</a>
+      </div>
+      <div>BeagleDB • Made with ❤️ by Ernesto Sidoti</div>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Dynamic latest release lookup from GitHub Releases API
+    fetch('https://api.github.com/repos/ernestosidoti/beagledb/releases/latest')
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(rel) {
+        if (!rel || !rel.tag_name) return;
+        var dmg = (rel.assets || []).find(function(a) { return /\.dmg$/i.test(a.name); });
+        var dlUrl = dmg ? dmg.browser_download_url : rel.html_url;
+        var heroBtn = document.getElementById('heroDownloadBtn');
+        var navBtn = document.getElementById('navDownload');
+        var meta = document.getElementById('releaseMeta');
+        if (heroBtn && dlUrl) heroBtn.href = dlUrl;
+        if (navBtn && dlUrl) navBtn.href = dlUrl;
+        if (meta) {
+          var mb = dmg && dmg.size ? ' • ' + Math.round(dmg.size / 1048576) + ' MB' : '';
+          meta.setAttribute('data-version', rel.tag_name + mb);
+          updateMetaText();
+        }
+      })
+      .catch(function() {});
+
+    // 2. Screenshot tabs
+    document.querySelectorAll('.shot-tab').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.shot-tab').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        document.getElementById('shotImg').src = btn.getAttribute('data-shot');
+      });
+    });
+
+    // 3. PayPal quick amount selector
+    document.querySelectorAll('.amt-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.amt-btn').forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var amt = btn.getAttribute('data-amt');
+        document.getElementById('paypalBtn').href = amt ? 'https://paypal.me/sidoti/' + amt : 'https://paypal.me/sidoti';
+      });
+    });
+
+    // 4. Bilingual IT / EN toggle
+    var currentLang = 'it';
+    var I18N = {
+      it: {
+        nav_features: 'Funzionalità',
+        nav_install: 'Installazione',
+        nav_manual: 'Manuale',
+        nav_forum: 'Community & Forum',
+        nav_support: 'Supporta',
+        nav_dl: 'Scarica',
+        hero_badge: '100% Gratuito • Senza Abbonamenti • macOS Apple Silicon',
+        hero_title: 'Il client database veloce e gratuito che conosci già.',
+        hero_sub: "Gestisci MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con un'interfaccia nativa curata, Export/Import diretto Excel & Parquet, tunnel SSH2 e accesso remoto Web/Tailscale.",
+        btn_download: 'Scarica BeagleDB per macOS (.dmg)',
+        btn_manual: '📖 Manuale Online (IT / EN)',
+        btn_forum: '💬 Community & Forum',
+        tab_wb: 'Workbench & Oggetti',
+        tab_grid: 'Griglia Dati & Filtri',
+        tab_sql: 'Editor SQL',
+        tab_design: 'Designer Tabelle',
+        tab_imp: 'Backup & Import',
+        feat_title: 'Tutto quello che usi ogni giorno, senza blocchi.',
+        feat_sub: 'Progettato per lavorare su database enormi con milioni di righe, connessioni SSH multiple e flussi di lavoro rapidi.',
+        f1_t: 'Export & Import Wizard (10 Formati)',
+        f1_d: 'Esporta e importa direttamente Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML e SQL — con creazione automatica di nuove tabelle e 6 modalità di import.',
+        f2_t: 'Griglia Virtualizzata ad Alte Prestazioni',
+        f2_d: 'Naviga tabelle da decine di milioni di righe a 60fps con paginazione Keyset, Filter Builder visuale, ordinamento multi-colonna, modifica inline e profiling rapido.',
+        f3_t: 'Tunnel SSH2 & Portachiavi macOS',
+        f3_d: 'Password e passphrase cifrate nativamente nel Keychain macOS. Tunnel SSH2 con chiavi private, ssh-agent e riconnessione automatica dopo lo standby.',
+        f4_t: 'Modalità Web / Tailscale Integrata',
+        f4_d: 'Attiva il server Web con un clic nelle Impostazioni e comanda BeagleDB dal browser di qualsiasi PC, Mac o iPad sulla tua rete privata Tailscale, usando le chiavi SSH del tuo Mac.',
+        f5_t: 'Migrazione Rapida da Navicat',
+        f5_d: 'Importa le connessioni da file .ncx, rileva automaticamente le cartelle di query .sql già presenti sul tuo Mac ed esporta backup cifrati AES-256-GCM per il tuo team.',
+        f6_t: 'Aggiornamenti Automatici & Strumenti Pro',
+        f6_d: 'Diagramma ER interattivo, Confronto & Sincronizzazione struttura/dati, Monitor Server, Ricerca nel Database, Dizionario Dati e notifiche di nuova versione integrate.',
+        inst_title: 'Installazione su macOS',
+        inst_sub: 'Apri il file .dmg e trascina BeagleDB nella cartella Applicazioni.',
+        gate_t: 'Nota al primo avvio (macOS Gatekeeper)',
+        gate_1: 'BeagleDB è un progetto indipendente gratuito non ancora firmato con certificato Apple Developer: al primo avvio macOS potrebbe mostrare un avviso di sicurezza.',
+        gate_2: 'Apri Impostazioni di Sistema → Privacy e sicurezza, scorri in fondo e clicca Apri comunque (oppure da Terminale: xattr -cr /Applications/BeagleDB.app).',
+        gate_3: 'Tutti gli aggiornamenti futuri mantengono automaticamente intatte le tue connessioni, le password nel Portachiavi e le query salvate.',
+        don_title: '❤️ Supporta BeagleDB & Unisciti alla Community',
+        don_sub: 'BeagleDB è gratuito e senza limitazioni. Se ti aiuta nel lavoro di tutti i giorni, supporta lo sviluppo e la versione Windows con una donazione libera su PayPal, oppure clicca Watch → Releases & Discussions su GitHub per ricevere tutte le novità via email!',
+        amt_custom: 'Libera',
+        btn_paypal: 'Dona con',
+        btn_join_forum: '💬 Entra nel Forum'
+      },
+      en: {
+        nav_features: 'Features',
+        nav_install: 'Install',
+        nav_manual: 'Manual',
+        nav_forum: 'Community & Forum',
+        nav_support: 'Support',
+        nav_dl: 'Download',
+        hero_badge: '100% Free • Zero Subscriptions • macOS Apple Silicon',
+        hero_title: 'The fast, free database client that feels right at home.',
+        hero_sub: 'Manage MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB and Redis with a native-feeling UI, direct Excel & Parquet Export/Import, SSH2 tunnels and Web/Tailscale remote mode.',
+        btn_download: 'Download BeagleDB for macOS (.dmg)',
+        btn_manual: '📖 Online Manual (IT / EN)',
+        btn_forum: '💬 Community & Forum',
+        tab_wb: 'Workbench & Objects',
+        tab_grid: 'Data Grid & Filters',
+        tab_sql: 'SQL Editor',
+        tab_design: 'Table Designer',
+        tab_imp: 'Backup & Import',
+        feat_title: 'Everything you use every day, with zero paywalls.',
+        feat_sub: 'Built for huge databases with millions of rows, multi-hop SSH workflows, and instant daily productivity.',
+        f1_t: 'Export & Import Wizard (10 Formats)',
+        f1_d: 'Export and import Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML and SQL — with automatic New Table creation and 6 import modes.',
+        f2_t: '60fps Virtualized Data Grid',
+        f2_d: 'Browse tens of millions of rows effortlessly with Keyset pagination, visual Filter Builder, multi-column sorting, inline editing and quick profiling.',
+        f3_t: 'SSH2 Tunnels & macOS Keychain',
+        f3_d: 'Passwords and passphrases encrypted natively in macOS Keychain. Built-in SSH2 tunneling with private keys, ssh-agent and automatic reconnect after sleep.',
+        f4_t: 'Built-in Web / Tailscale Mode',
+        f4_d: 'Toggle the embedded Web server in Settings and control BeagleDB from any PC, Mac or iPad browser on your private Tailscale network using your Mac SSH keys.',
+        f5_t: 'Fast Migration from Navicat',
+        f5_d: 'Import .ncx connections, auto-discover existing .sql query folders on your Mac, and export AES-256-GCM encrypted connection bundles for your team.',
+        f6_t: 'Update Notifier & Pro Tools',
+        f6_d: 'Interactive ER Diagrams, Structure & Data Sync, Server Monitor, Find in Database, Data Dictionary and automatic update notifications.',
+        inst_title: 'macOS Installation',
+        inst_sub: 'Open the .dmg installer and drag BeagleDB into your Applications folder.',
+        gate_t: 'First-Launch Note (macOS Gatekeeper)',
+        gate_1: 'BeagleDB is a free independent project without an Apple Developer notarization certificate yet, so macOS may display a security warning on first launch.',
+        gate_2: 'Open System Settings → Privacy & Security, scroll down and click Open Anyway (or run in Terminal: xattr -cr /Applications/BeagleDB.app).',
+        gate_3: 'All future updates preserve your saved connections, Keychain passwords and SQL queries automatically.',
+        don_title: '❤️ Support BeagleDB & Join the Community',
+        don_sub: 'BeagleDB is 100% free and unlimited. If it saves you time every day, support ongoing development & the upcoming Windows release via PayPal, or click Watch → Releases & Discussions on GitHub to get email updates!',
+        amt_custom: 'Custom',
+        btn_paypal: 'Donate with',
+        btn_join_forum: '💬 Join Forum'
+      }
+    };
+
+    function updateMetaText() {
+      var meta = document.getElementById('releaseMeta');
+      if (!meta) return;
+      var ver = meta.getAttribute('data-version') || 'v1.0.0';
+      meta.textContent = currentLang === 'it'
+        ? 'Versione ' + ver + ' • macOS Apple Silicon (ARM64) • Versione Windows in arrivo'
+        : 'Version ' + ver + ' • macOS Apple Silicon (ARM64) • Windows version coming soon';
+    }
+
+    function applyLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      var dict = I18N[lang];
+      document.querySelectorAll('[data-i18n]').forEach(function(el) {
+        var k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.getElementById('langToggle').textContent = lang === 'it' ? 'EN' : 'IT';
+      updateMetaText();
+    }
+
+    document.getElementById('langToggle').addEventListener('click', function() {
+      applyLang(currentLang === 'it' ? 'en' : 'it');
+    });
+  </script>
+</body>
+</html>
