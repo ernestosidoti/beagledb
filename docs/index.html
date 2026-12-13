@@ -19,6 +19,15 @@
   <link rel="icon" type="image/png" href="./assets/beagledb-icon.png" />
   <link rel="apple-touch-icon" href="./assets/beagledb-icon.png" />
 
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-686M9RC0FB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-686M9RC0FB');
+  </script>
+
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="BeagleDB" />
@@ -617,7 +626,7 @@
           <a id="heroDownloadWinBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-Setup-x64.exe" class="btn btn-secondary">
             🪟 <span>Windows (.exe)</span>
           </a>
-          <a href="https://snapcraft.io/beagledb" target="_blank" rel="noopener" class="btn btn-secondary">
+          <a id="heroDownloadSnapBtn" href="https://snapcraft.io/beagledb" target="_blank" rel="noopener" class="btn btn-secondary">
             🐧 <span>Ubuntu Snap Store</span>
           </a>
           <a id="heroDownloadLinuxDebBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-amd64.deb" class="btn btn-secondary">
@@ -945,6 +954,45 @@
         document.getElementById('paypalBtn').href = amt ? 'https://paypal.me/sidoti/' + amt : 'https://paypal.me/sidoti';
       });
     });
+
+    // 4. GA4 Download & CTA Event Tracking (per OS/installer type + country via GA4)
+    (function() {
+      var tracked = [
+        { id: 'heroDownloadBtn', event: 'download_macos_arm64', type: 'macos_arm64_dmg', os: 'macOS' },
+        { id: 'heroDownloadIntelBtn', event: 'download_macos_intel', type: 'macos_intel_dmg', os: 'macOS' },
+        { id: 'heroDownloadWinBtn', event: 'download_windows_exe', type: 'windows_exe', os: 'Windows' },
+        { id: 'heroDownloadSnapBtn', event: 'download_linux_snap', type: 'linux_snap', os: 'Linux' },
+        { id: 'heroDownloadLinuxDebBtn', event: 'download_linux_deb', type: 'linux_deb', os: 'Linux' },
+        { id: 'heroDownloadLinuxAppImageBtn', event: 'download_linux_appimage', type: 'linux_appimage', os: 'Linux' },
+        { id: 'navDownload', event: 'download_navbar_auto', type: 'navbar_auto', os: 'Auto' }
+      ];
+      tracked.forEach(function(item) {
+        var el = document.getElementById(item.id);
+        if (!el) return;
+        el.addEventListener('click', function() {
+          if (typeof gtag !== 'function') return;
+          var href = el.getAttribute('href') || '';
+          var fileName = href.split('/').pop() || item.type;
+          var params = {
+            installer_type: item.type,
+            os_family: item.os,
+            file_name: fileName,
+            page_lang: 'en',
+            transport_type: 'beacon'
+          };
+          gtag('event', 'beagledb_download', params);
+          gtag('event', item.event, params);
+        });
+      });
+      var paypal = document.getElementById('paypalBtn');
+      if (paypal) {
+        paypal.addEventListener('click', function() {
+          if (typeof gtag === 'function') {
+            gtag('event', 'click_paypal_donate', { page_lang: 'en', link_url: paypal.href, transport_type: 'beacon' });
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>
