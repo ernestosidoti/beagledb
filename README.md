@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://ernestosidoti.github.io/beagledb/"><strong>🌐 Official Website</strong></a> •
-  <a href="https://github.com/ernestosidoti/beagledb/releases/latest"><strong>⬇ Download v1.0.0 (macOS &amp; Linux)</strong></a> •
+  <a href="https://github.com/ernestosidoti/beagledb/releases/latest"><strong>⬇ Download v1.0.1 (macOS &amp; Linux)</strong></a> •
   <a href="https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html"><strong>📖 Online Manual (EN / IT)</strong></a> •
   <a href="https://github.com/ernestosidoti/beagledb/discussions"><strong>💬 Community &amp; Forum</strong></a> •
   <a href="https://paypal.me/sidoti/10"><strong>❤️ Support via PayPal</strong></a>
@@ -34,10 +34,10 @@
 
 ### ⬇ Download & Installation (macOS & Linux)
 
-- **macOS Apple Silicon (M1–M4):** [`BeagleDB-1.0.0-arm64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-arm64.dmg)
-- **macOS Intel (x64):** [`BeagleDB-1.0.0-x64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x64.dmg)
-- **Linux Ubuntu / Debian / Mint (`.deb`):** [`BeagleDB-1.0.0-amd64.deb`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-amd64.deb) → `sudo apt install ./BeagleDB-1.0.0-amd64.deb`
-- **Linux Universal (`.AppImage`):** [`BeagleDB-1.0.0-x86_64.AppImage`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x86_64.AppImage) → `chmod +x BeagleDB-1.0.0-x86_64.AppImage && ./BeagleDB-1.0.0-x86_64.AppImage`
+- **macOS Apple Silicon (M1–M4):** [`BeagleDB-1.0.1-arm64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-arm64.dmg)
+- **macOS Intel (x64):** [`BeagleDB-1.0.1-x64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x64.dmg)
+- **Linux Ubuntu / Debian / Mint (`.deb`):** [`BeagleDB-1.0.1-amd64.deb`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-amd64.deb) → `sudo apt install ./BeagleDB-1.0.1-amd64.deb`
+- **Linux Universal (`.AppImage`):** [`BeagleDB-1.0.1-x86_64.AppImage`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x86_64.AppImage) → `chmod +x BeagleDB-1.0.1-x86_64.AppImage && ./BeagleDB-1.0.1-x86_64.AppImage`
 - *(Windows build coming soon)*
 
 On macOS first launch, if Gatekeeper displays a notice: open **System Settings → Privacy & Security → Open Anyway** (or run `xattr -cr /Applications/BeagleDB.app`).

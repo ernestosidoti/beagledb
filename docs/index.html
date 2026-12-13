@@ -380,23 +380,23 @@
         </p>
 
         <div class="hero-cta">
-          <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-arm64.dmg" class="btn btn-primary">
+          <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-arm64.dmg" class="btn btn-primary">
             ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">macOS Apple Silicon (M1–M4)</span>
           </a>
-          <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x64.dmg" class="btn btn-secondary">
+          <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x64.dmg" class="btn btn-secondary">
             ⬇ <span data-i18n="btn_download_intel">macOS Intel (.dmg)</span>
           </a>
-          <a id="heroDownloadLinuxAppImageBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x86_64.AppImage" class="btn btn-secondary">
+          <a id="heroDownloadLinuxAppImageBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x86_64.AppImage" class="btn btn-secondary">
             🐧 <span data-i18n="btn_download_linux_appimage">Linux (.AppImage)</span>
           </a>
-          <a id="heroDownloadLinuxDebBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-amd64.deb" class="btn btn-secondary">
+          <a id="heroDownloadLinuxDebBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-amd64.deb" class="btn btn-secondary">
             🐧 <span data-i18n="btn_download_linux_deb">Linux Ubuntu/Debian (.deb)</span>
           </a>
           <a href="./BeagleDB-Manual.html" class="btn btn-secondary" data-i18n="btn_manual">📖 Online Manual (EN / IT)</a>
           <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_forum">💬 Community &amp; Forum</a>
         </div>
         <div id="releaseMeta" class="hero-meta" data-i18n="hero_meta">
-          Version v1.0.0 • macOS (Apple Silicon &amp; Intel) &amp; Linux (x64 AppImage / .deb) • Windows coming soon
+          Version v1.0.1 • macOS (Apple Silicon &amp; Intel) &amp; Linux (x64 AppImage / .deb) • Windows coming soon
         </div>
 
         <div class="engines">
@@ -701,7 +701,7 @@
     function updateMetaText() {
       var meta = document.getElementById('releaseMeta');
       if (!meta) return;
-      var ver = meta.getAttribute('data-version') || 'v1.0.0';
+      var ver = meta.getAttribute('data-version') || 'v1.0.1';
       meta.textContent = currentLang === 'it'
         ? 'Versione ' + ver + ' • macOS (Apple Silicon & Intel) & Linux (AppImage / .deb) • Versione Windows in arrivo'
         : 'Version ' + ver + ' • macOS (Apple Silicon & Intel) & Linux (AppImage / .deb) • Windows version coming soon';
