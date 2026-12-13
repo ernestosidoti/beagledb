@@ -870,7 +870,6 @@
         var el = document.getElementById(item.id);
         if (!el) return;
         el.addEventListener('click', function() {
-          if (typeof gtag !== 'function') return;
           var href = el.getAttribute('href') || '';
           var fileName = href.split('/').pop() || item.type;
           var params = {
@@ -880,8 +879,16 @@
             page_lang: 'it',
             transport_type: 'beacon'
           };
-          gtag('event', 'beagledb_download', params);
-          gtag('event', item.event, params);
+          if (typeof gtag === 'function') {
+            gtag('event', 'beagledb_download', params);
+            gtag('event', item.event, params);
+          }
+          try {
+            var body = JSON.stringify({ type: item.type, os: item.os, file: fileName, lang: 'it', ref: document.referrer || '' });
+            var url = 'https://beagledb-tracker.ernestosidoti.workers.dev/track';
+            if (navigator.sendBeacon) navigator.sendBeacon(url, body);
+            else fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors' }).catch(function() {});
+          } catch (e) {}
         });
       });
       var paypal = document.getElementById('paypalBtn');
