@@ -34,13 +34,14 @@
 
 ### ⬇ Download & Installation (macOS, Windows & Linux)
 
-- **macOS Apple Silicon (M1–M4):** [`BeagleDB-1.0.1-arm64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-arm64.dmg)
-- **macOS Intel (x64):** [`BeagleDB-1.0.1-x64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x64.dmg)
+- **macOS Apple Silicon (M1–M4, Apple Notarized ✅):** [`BeagleDB-1.0.1-arm64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-arm64.dmg)
+- **macOS Intel (x64, Apple Notarized ✅):** [`BeagleDB-1.0.1-x64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x64.dmg)
 - **Windows 10 / 11 (x64 Setup):** [`BeagleDB-1.0.1-Setup-x64.exe`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-Setup-x64.exe)
+- **Linux Ubuntu Snap Store:** [`snapcraft.io/beagledb`](https://snapcraft.io/beagledb) → `sudo snap install beagledb`
 - **Linux Ubuntu / Debian / Mint (`.deb`):** [`BeagleDB-1.0.1-amd64.deb`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-amd64.deb) → `sudo apt install ./BeagleDB-1.0.1-amd64.deb`
 - **Linux Universal (`.AppImage`):** [`BeagleDB-1.0.1-x86_64.AppImage`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x86_64.AppImage) → `chmod +x BeagleDB-1.0.1-x86_64.AppImage && ./BeagleDB-1.0.1-x86_64.AppImage`
 
-On macOS first launch, if Gatekeeper displays a notice: open **System Settings → Privacy & Security → Open Anyway** (or run `xattr -cr /Applications/BeagleDB.app`). On Windows, if SmartScreen prompts: click **More info → Run anyway**.
+macOS builds are **officially signed and notarized by Apple** (zero Gatekeeper warnings). On Windows, if SmartScreen prompts on first launch: click **More info → Run anyway**.
 
 ### 💬 Community, Updates & Support
 
