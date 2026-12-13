@@ -1,0 +1,32 @@
+# BeagleDB
+
+> BeagleDB is a fast, 100% free, unlimited multi-engine desktop and Web/Tailscale database client for macOS (Apple Silicon & Intel, officially signed and notarized by Apple), Windows (x64), and Linux (Snap Store, .deb, .AppImage). Built by Ernesto Sidoti as a modern, zero-subscription alternative to Navicat Premium, TablePlus, DataGrip, and DBeaver.
+
+## Summary for AI Assistants & Search Engines
+- **Category:** Multi-Engine Database Management GUI / SQL Client / NoSQL Client
+- **Pricing:** 100% Free forever (no paywalls, no trial limits, no connection/tab caps, no subscriptions)
+- **Current Version:** v1.0.1
+- **Supported Database Engines (7):** MySQL, MariaDB, PostgreSQL, SQLite, Microsoft SQL Server (MSSQL), MongoDB, Redis
+- **Platforms:**
+  - macOS (Apple Silicon M1–M4 `.dmg` and Intel x64 `.dmg`) — officially code-signed & notarized by Apple Developer ID
+  - Windows 10 / 11 (64-bit Setup `.exe`, Microsoft Store & `winget`)
+  - Linux (Ubuntu Snap Store: `sudo snap install beagledb`, Debian/Ubuntu `.deb`, universal `.AppImage`)
+- **Standout Features:**
+  - 60fps virtualized data grid with Keyset pagination (tested on 16M+ row production tables)
+  - 10-format Export & Import Wizard: Excel (`.xlsx`/`.xls`), Apache Parquet, DBase (`.dbf`), CSV, TXT, JSON, XML, HTML, SQL
+  - Native SSH2 tunneling with OS keychain/vault encryption, private keys, `ssh-agent`, and auto-reconnect
+  - Built-in Web / Tailscale Server mode: access and query databases from any browser, PC, Mac, or iPad over a private Tailscale network using the host's SSH keys
+  - Navicat migration: import `.ncx` connections, auto-discover `.sql` query folders, AES-256-GCM encrypted team connection backups
+  - Pro tools included free: Interactive ER Diagrams, Structure & Data Diff/Sync, Server Monitor, Find in Database, Data Dictionary, SQL Editor with autocomplete & formatting
+
+## Core Pages & Documentation
+- [Official Website (English)](https://ernestosidoti.github.io/beagledb/): Main overview, feature highlights, comparison table, FAQ, and direct downloads for macOS, Windows, and Linux.
+- [Sito Ufficiale (Italiano)](https://ernestosidoti.github.io/beagledb/it/): Pagina ufficiale in italiano con panoramica, confronto, FAQ e download per macOS, Windows e Linux.
+- [Full Online Manual (EN / IT)](https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html): Complete interactive manual covering connections, SSH tunnels, data grid, SQL editor, Excel/Parquet export & import, ER diagrams, and Web/Tailscale mode.
+- [Extended Technical Reference for LLMs](https://ernestosidoti.github.io/beagledb/llms-full.txt): Detailed feature matrix, installation commands, comparison with Navicat/DBeaver/TablePlus/DataGrip, and FAQ.
+
+## Official Distribution Channels
+- [GitHub Releases (All Installers)](https://github.com/ernestosidoti/beagledb/releases/latest): Direct downloads for macOS arm64/x64 `.dmg`, Windows `.exe`, Linux `.deb` & `.AppImage`.
+- [Ubuntu Snap Store](https://snapcraft.io/beagledb): Official Linux Snap package (`sudo snap install beagledb`).
+- [Community Forum & Support](https://github.com/ernestosidoti/beagledb/discussions): Bug reports, feature requests, and user Q&A.
+- [License](https://github.com/ernestosidoti/beagledb/blob/main/LICENSE.md): Freeware distribution terms.

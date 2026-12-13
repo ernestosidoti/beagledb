@@ -1,0 +1,33 @@
+# BeagleDB robots.txt — Welcomes traditional search engines and AI search/citation crawlers
+User-agent: *
+Allow: /
+
+# Explicitly allow AI search & citation bots (ChatGPT, Claude, Perplexity, Gemini, Apple Intelligence)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://ernestosidoti.github.io/beagledb/sitemap.xml
+# AI / LLM summary files:
+# https://ernestosidoti.github.io/beagledb/llms.txt
+# https://ernestosidoti.github.io/beagledb/llms-full.txt

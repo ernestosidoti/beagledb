@@ -10,11 +10,13 @@
 </p>
 
 <p align="center">
-  <a href="https://ernestosidoti.github.io/beagledb/"><strong>🌐 Official Website</strong></a> •
-  <a href="https://github.com/ernestosidoti/beagledb/releases/latest"><strong>⬇ Download v1.0.1 (macOS, Windows &amp; Linux)</strong></a> •
-  <a href="https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html"><strong>📖 Online Manual (EN / IT)</strong></a> •
-  <a href="https://github.com/ernestosidoti/beagledb/discussions"><strong>💬 Community &amp; Forum</strong></a> •
-  <a href="https://paypal.me/sidoti/10"><strong>❤️ Support via PayPal</strong></a>
+  <a href="https://ernestosidoti.github.io/beagledb/"><strong>🌐 Official Website (EN)</strong></a> •
+  <a href="https://ernestosidoti.github.io/beagledb/it/"><strong>🇮🇹 Sito Italiano</strong></a> •
+  <a href="https://github.com/ernestosidoti/beagledb/releases/latest"><strong>⬇ Download v1.0.1</strong></a> •
+  <a href="https://snapcraft.io/beagledb"><strong>🐧 Ubuntu Snap Store</strong></a> •
+  <a href="https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html"><strong>📖 Manual</strong></a> •
+  <a href="https://ernestosidoti.github.io/beagledb/llms.txt"><strong>🤖 llms.txt</strong></a> •
+  <a href="https://github.com/ernestosidoti/beagledb/discussions"><strong>💬 Forum</strong></a>
 </p>
 
 ---
@@ -42,6 +44,17 @@
 - **Linux Universal (`.AppImage`):** [`BeagleDB-1.0.1-x86_64.AppImage`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x86_64.AppImage) → `chmod +x BeagleDB-1.0.1-x86_64.AppImage && ./BeagleDB-1.0.1-x86_64.AppImage`
 
 macOS builds are **officially signed and notarized by Apple** (zero Gatekeeper warnings). On Windows, if SmartScreen prompts on first launch: click **More info → Run anyway**.
+
+### ⚡ Quick Comparison (Free Alternative to Navicat, TablePlus, DBeaver & DataGrip)
+
+| Feature | BeagleDB | Navicat Premium | TablePlus | DBeaver CE | DataGrip |
+|---|---|---|---|---|---|
+| **Pricing** | **100% Free (Unlimited)** | Paid (~$69.99/mo or ~$1,399) | Free capped (2 tabs); Pro ~$99+ | Free CE (Pro ~$110–$250/yr) | Paid (~$99–$229/yr) |
+| **SQL + NoSQL (7 Engines)** | **All 7 included free** | Paid | Limited in free tier | MongoDB/Redis require Pro | Paid |
+| **Excel (.xlsx) & Parquet** | **Built-in free** | Paid | CSV/SQL focus | Requires Pro | Limited |
+| **Navicat `.ncx` Import** | **Built-in** | Native | No | No | No |
+| **Built-in Web / Tailscale Mode** | **Built-in (1-click)** | Separate cloud | No | Separate CloudBeaver | No |
+| **Runtime** | **Fast Desktop (No JVM)** | Native Desktop | Native Desktop | Heavy JVM | Heavy JVM |
 
 ### 💬 Community, Updates & Support
 

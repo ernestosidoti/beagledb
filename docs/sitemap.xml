@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ernestosidoti.github.io/beagledb/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestosidoti.github.io/beagledb/" />
+    <xhtml:link rel="alternate" hreflang="it" href="https://ernestosidoti.github.io/beagledb/it/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ernestosidoti.github.io/beagledb/" />
+  </url>
+  <url>
+    <loc>https://ernestosidoti.github.io/beagledb/it/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="it" href="https://ernestosidoti.github.io/beagledb/it/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://ernestosidoti.github.io/beagledb/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ernestosidoti.github.io/beagledb/" />
+  </url>
+  <url>
+    <loc>https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ernestosidoti.github.io/beagledb/llms.txt</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ernestosidoti.github.io/beagledb/llms-full.txt</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

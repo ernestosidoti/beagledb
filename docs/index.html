@@ -3,9 +3,161 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BeagleDB — Fast, Free Multi-Engine Database Client for macOS</title>
-  <meta name="description" content="BeagleDB is a fast, free, unlimited multi-engine desktop database client for macOS: MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB and Redis with Excel & Parquet Export/Import, SSH2 tunnels and Web/Tailscale mode." />
+  <title>BeagleDB — Free Multi-Engine Database Client for macOS, Windows &amp; Linux (Navicat Alternative)</title>
+  <meta name="description" content="BeagleDB is a 100% free, unlimited multi-engine database client for macOS (Apple Notarized), Windows &amp; Linux (Snap Store). Manage MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB &amp; Redis with Excel &amp; Parquet export/import, SSH2 tunnels, ER diagrams and Web/Tailscale mode." />
+  <meta name="keywords" content="BeagleDB, free database client, Navicat free alternative, TablePlus free alternative, DBeaver alternative, MySQL client macOS Windows Linux, PostgreSQL GUI, SQLite browser, SQL Server client, MongoDB GUI, Redis client, SSH2 tunnel database, Excel Parquet database export, Tailscale database client" />
+  <meta name="author" content="Ernesto Sidoti" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="theme-color" content="#0b0e14" />
+
+  <link rel="canonical" href="https://ernestosidoti.github.io/beagledb/" />
+  <link rel="alternate" hreflang="en" href="https://ernestosidoti.github.io/beagledb/" />
+  <link rel="alternate" hreflang="it" href="https://ernestosidoti.github.io/beagledb/it/" />
+  <link rel="alternate" hreflang="x-default" href="https://ernestosidoti.github.io/beagledb/" />
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://ernestosidoti.github.io/beagledb/llms.txt" />
   <link rel="icon" type="image/png" href="./assets/beagledb-icon.png" />
+  <link rel="apple-touch-icon" href="./assets/beagledb-icon.png" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="BeagleDB" />
+  <meta property="og:title" content="BeagleDB — Fast, Free Multi-Engine Database Client for macOS, Windows &amp; Linux" />
+  <meta property="og:description" content="100% free, unlimited alternative to Navicat &amp; TablePlus. MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB &amp; Redis with SSH2 tunnels, Excel/Parquet export &amp; Web/Tailscale mode." />
+  <meta property="og:url" content="https://ernestosidoti.github.io/beagledb/" />
+  <meta property="og:image" content="https://ernestosidoti.github.io/beagledb/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="BeagleDB Multi-Engine Database Client interface and supported databases" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="it_IT" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BeagleDB — Fast, Free Multi-Engine Database Client (macOS, Windows &amp; Linux)" />
+  <meta name="twitter:description" content="Manage MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB &amp; Redis for free with zero paywalls. Apple Notarized macOS, Windows &amp; Linux Snap Store." />
+  <meta name="twitter:image" content="https://ernestosidoti.github.io/beagledb/assets/og-image.png" />
+
+  <!-- Structured Data (Google Rich Results + AI Search / GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://ernestosidoti.github.io/beagledb/#website",
+        "name": "BeagleDB",
+        "url": "https://ernestosidoti.github.io/beagledb/",
+        "inLanguage": ["en", "it"],
+        "description": "Official website for BeagleDB, a fast, free, unlimited multi-engine database client for macOS, Windows, and Linux."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://ernestosidoti.github.io/beagledb/#app",
+        "name": "BeagleDB",
+        "alternateName": ["Beagle DB", "BeagleDB Database Client"],
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Database Management System GUI",
+        "operatingSystem": "macOS 12+ (Apple Silicon & Intel), Windows 10/11 (x64), Linux (Snap, DEB, AppImage)",
+        "softwareVersion": "1.0.1",
+        "datePublished": "2026-12-13",
+        "dateModified": "2026-12-13",
+        "url": "https://ernestosidoti.github.io/beagledb/",
+        "downloadUrl": "https://github.com/ernestosidoti/beagledb/releases/latest",
+        "installUrl": "https://snapcraft.io/beagledb",
+        "softwareHelp": "https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html",
+        "license": "https://github.com/ernestosidoti/beagledb/blob/main/LICENSE.md",
+        "image": "https://ernestosidoti.github.io/beagledb/assets/beagledb-icon.png",
+        "screenshot": [
+          "https://ernestosidoti.github.io/beagledb/assets/en/01-workbench.png",
+          "https://ernestosidoti.github.io/beagledb/assets/en/05-data-grid.png",
+          "https://ernestosidoti.github.io/beagledb/assets/en/06-sql-editor.png"
+        ],
+        "description": "Fast, 100% free, unlimited multi-engine desktop and Web/Tailscale database client supporting MySQL, MariaDB, PostgreSQL, SQLite, Microsoft SQL Server, MongoDB, and Redis on macOS (Apple Notarized), Windows, and Linux.",
+        "featureList": [
+          "7 database engines in one free app: MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB, Redis",
+          "60fps virtualized data grid with Keyset pagination tested on 16M+ row tables",
+          "10-format Export & Import Wizard: Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML, SQL",
+          "Native SSH2 tunneling with OS Keychain/Credential Manager encryption and auto-reconnect",
+          "Built-in Web / Tailscale server mode for secure remote browser and iPad access",
+          "Direct Navicat .ncx connection import and AES-256-GCM encrypted connection backups",
+          "Interactive ER Diagrams, Structure & Data Diff/Sync, Server Monitor, Find in Database, Data Dictionary",
+          "Officially code-signed and notarized by Apple Developer ID for macOS Apple Silicon & Intel"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "availability": "https://schema.org/InStock"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "Ernesto Sidoti",
+          "url": "https://github.com/ernestosidoti"
+        },
+        "sameAs": [
+          "https://github.com/ernestosidoti/beagledb",
+          "https://snapcraft.io/beagledb",
+          "https://github.com/ernestosidoti/beagledb/discussions"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ernestosidoti.github.io/beagledb/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is BeagleDB really 100% free with no limits or subscriptions?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. BeagleDB is completely free forever with zero paywalls, no trial expiration, no cap on open tabs, filters, connections, or database engines. All 7 engines (MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB, Redis) and Pro tools like ER Diagrams, Structure/Data Sync, and Excel/Parquet export are included for free."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is BeagleDB a good free alternative to Navicat Premium, TablePlus, or DBeaver?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. BeagleDB was designed to provide the familiar, fast workflow of Navicat Premium and TablePlus without subscriptions or free-tier tab limits, and without DBeaver's heavy Java/JVM footprint. It even imports Navicat .ncx connection files directly."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is BeagleDB signed and notarized by Apple for macOS?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Both macOS Apple Silicon (M1-M4) and macOS Intel (.dmg) installers are officially code-signed and notarized with an Apple Developer ID certificate, so they open cleanly with zero Gatekeeper warnings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install BeagleDB on Linux and Windows?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "On Linux, install directly from the official Ubuntu Snap Store with 'sudo snap install beagledb', or download the .deb package (Ubuntu/Debian/Mint) or universal .AppImage. On Windows 10/11 (64-bit), run the Setup .exe installer (also submitted to the Microsoft Store and winget)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can BeagleDB handle very large tables and SSH tunnels?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. BeagleDB uses a 60fps virtualized data grid with Keyset pagination tested on production tables with over 16 million rows, paired with native SSH2 tunneling, private key / ssh-agent support, OS keychain credential encryption, and automatic reconnect after sleep."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does BeagleDB Web / Tailscale remote mode work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can enable the embedded Web server with one click in Settings, then access BeagleDB from any browser on a laptop, desktop, or iPad over your private Tailscale or LAN network while reusing your host machine's SSH keys without exposing database ports to the public internet."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
       --bg: #0b0e14;
@@ -44,7 +196,7 @@
       top: 0;
       z-index: 40;
       backdrop-filter: blur(16px);
-      background: rgba(11, 14, 20, 0.78);
+      background: rgba(11, 14, 20, 0.82);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -67,7 +219,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
       font-size: 14px;
       color: var(--text-sec);
     }
@@ -91,7 +243,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 14.5px;
@@ -122,7 +274,7 @@
 
     /* Hero */
     .hero {
-      padding: 72px 0 44px;
+      padding: 68px 0 44px;
       text-align: center;
     }
     .hero-badge {
@@ -150,13 +302,13 @@
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.1;
-      max-width: 820px;
+      max-width: 840px;
       margin: 0 auto 16px;
     }
     .hero-sub {
       font-size: clamp(15.5px, 2vw, 18.5px);
       color: var(--text-sec);
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto 30px;
     }
     .hero-cta {
@@ -164,7 +316,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 11px;
       margin-bottom: 16px;
     }
     .hero-meta {
@@ -237,7 +389,7 @@
     }
 
     /* Sections */
-    section { padding: 64px 0; }
+    section { padding: 60px 0; }
     .sec-title {
       text-align: center;
       font-size: clamp(24px, 3.2vw, 34px);
@@ -248,8 +400,8 @@
     .sec-sub {
       text-align: center;
       color: var(--text-sec);
-      max-width: 620px;
-      margin: 0 auto 38px;
+      max-width: 660px;
+      margin: 0 auto 36px;
       font-size: 15px;
     }
 
@@ -274,9 +426,43 @@
     .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
     .card p { font-size: 13.5px; color: var(--text-sec); }
 
-    /* Gatekeeper tip */
+    /* Comparison table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+    }
+    table.cmp {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 680px;
+    }
+    table.cmp th, table.cmp td {
+      padding: 13px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    table.cmp thead th {
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 700;
+      color: #fff;
+      font-size: 13.5px;
+    }
+    table.cmp tbody tr:last-child td { border-bottom: none; }
+    table.cmp td:first-child { font-weight: 600; color: var(--text); }
+    table.cmp td { color: var(--text-sec); }
+    table.cmp th.hl, table.cmp td.hl {
+      background: rgba(10, 132, 255, 0.09);
+      color: #f8fafc;
+      font-weight: 600;
+    }
+    .yes { color: #4ade80; font-weight: 700; }
+
+    /* Install tips */
     .tip-box {
-      max-width: 820px;
+      max-width: 860px;
       margin: 0 auto;
       background: var(--bg-card);
       border: 1px solid rgba(56, 189, 248, 0.3);
@@ -292,6 +478,46 @@
       border-radius: 5px;
       font-size: 12.5px;
       color: #e2e8f0;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+    .faq-item[open] { border-color: var(--border-strong); }
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item p {
+      margin-top: 10px;
+      color: var(--text-sec);
+      font-size: 14px;
+      line-height: 1.6;
     }
 
     /* Donation & Community Banner */
@@ -347,62 +573,65 @@
   </style>
 </head>
 <body>
-  <nav>
+  <nav aria-label="Main navigation">
     <div class="container nav-inner">
-      <a href="#" class="brand">
-        <img src="./assets/beagledb-icon.png" alt="BeagleDB" />
+      <a href="./" class="brand">
+        <img src="./assets/beagledb-icon.png" alt="BeagleDB logo" width="34" height="34" />
         <span>Beagle<span class="accent">DB</span></span>
       </a>
       <div class="nav-links">
-        <a href="#features" data-i18n="nav_features">Funzionalità</a>
-        <a href="#install" data-i18n="nav_install">Installazione</a>
-        <a href="./BeagleDB-Manual.html" data-i18n="nav_manual">Manuale</a>
-        <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" data-i18n="nav_forum">Community &amp; Forum</a>
-        <a href="#support" data-i18n="nav_support">Supporta</a>
+        <a href="#features">Features</a>
+        <a href="#compare">Compare</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="./BeagleDB-Manual.html">Manual</a>
+        <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener">Forum</a>
       </div>
       <div class="nav-actions">
-        <button id="langToggle" class="lang-btn">IT</button>
-        <a id="navDownload" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;" data-i18n="nav_dl">Scarica</a>
+        <a href="./it/" hreflang="it" class="lang-btn" title="Versione Italiana">IT</a>
+        <a id="navDownload" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Download</a>
       </div>
     </div>
   </nav>
 
   <main>
-    <section class="hero">
+    <header class="hero">
       <div class="container">
-        <div class="hero-badge" data-i18n="hero_badge">100% Gratuito • Senza Abbonamenti • macOS Apple Silicon</div>
+        <div class="hero-badge">100% Free • Zero Subscriptions • macOS (Apple Notarized), Windows &amp; Linux</div>
         <div>
-          <img src="./assets/beagledb-icon.png" alt="BeagleDB Icon" class="hero-icon" />
+          <img src="./assets/beagledb-icon.png" alt="BeagleDB App Icon" class="hero-icon" width="88" height="88" />
         </div>
-        <h1 data-i18n="hero_title">Il client database veloce e gratuito che conosci già.</h1>
-        <p class="hero-sub" data-i18n="hero_sub">
-          Gestisci MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con un'interfaccia nativa curata, Export/Import diretto Excel &amp; Parquet, tunnel SSH2 e accesso remoto Web/Tailscale.
+        <h1>The fast, free multi-engine database client that feels right at home.</h1>
+        <p class="hero-sub">
+          Manage <strong>MySQL</strong>, <strong>MariaDB</strong>, <strong>PostgreSQL</strong>, <strong>SQLite</strong>, <strong>SQL Server</strong>, <strong>MongoDB</strong>, and <strong>Redis</strong> in one unlimited desktop app — with 60fps virtualized grids, Excel &amp; Parquet export/import, SSH2 tunnels, ER diagrams, and built-in Web/Tailscale remote mode.
         </p>
 
         <div class="hero-cta">
           <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-arm64.dmg" class="btn btn-primary">
-            ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">macOS Apple Silicon (M1–M4)</span>
+            ⬇ <span id="heroDownloadLabel">macOS Apple Silicon (M1–M4)</span>
           </a>
           <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x64.dmg" class="btn btn-secondary">
-            ⬇ <span data-i18n="btn_download_intel">macOS Intel (.dmg)</span>
+            ⬇ <span>macOS Intel (.dmg)</span>
           </a>
           <a id="heroDownloadWinBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-Setup-x64.exe" class="btn btn-secondary">
-            🪟 <span data-i18n="btn_download_win">Windows (.exe)</span>
+            🪟 <span>Windows (.exe)</span>
+          </a>
+          <a href="https://snapcraft.io/beagledb" target="_blank" rel="noopener" class="btn btn-secondary">
+            🐧 <span>Ubuntu Snap Store</span>
           </a>
           <a id="heroDownloadLinuxDebBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-amd64.deb" class="btn btn-secondary">
-            🐧 <span data-i18n="btn_download_linux_deb">Linux Ubuntu/Debian (.deb)</span>
+            🐧 <span>Linux (.deb)</span>
           </a>
           <a id="heroDownloadLinuxAppImageBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x86_64.AppImage" class="btn btn-secondary">
-            🐧 <span data-i18n="btn_download_linux_appimage">Linux (.AppImage)</span>
+            🐧 <span>Linux (.AppImage)</span>
           </a>
-          <a href="./BeagleDB-Manual.html" class="btn btn-secondary" data-i18n="btn_manual">📖 Online Manual (EN / IT)</a>
-          <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_forum">💬 Community &amp; Forum</a>
+          <a href="./BeagleDB-Manual.html" class="btn btn-secondary">📖 Online Manual (EN / IT)</a>
         </div>
-        <div id="releaseMeta" class="hero-meta" data-i18n="hero_meta">
-          Version v1.0.1 • macOS (Apple Silicon &amp; Intel) • Windows (x64) • Linux (.deb / .AppImage)
+        <div id="releaseMeta" class="hero-meta">
+          Version v1.0.1 • macOS (Signed &amp; Notarized by Apple) • Windows (x64) • Linux (Snap / .deb / .AppImage)
         </div>
 
-        <div class="engines">
+        <div class="engines" aria-label="Supported database engines">
           <span class="engine-pill"><span class="dot" style="background:#38bdf8"></span>MySQL</span>
           <span class="engine-pill"><span class="dot" style="background:#2dd4bf"></span>MariaDB</span>
           <span class="engine-pill"><span class="dot" style="background:#60a5fa"></span>PostgreSQL</span>
@@ -413,90 +642,205 @@
         </div>
 
         <div class="showcase">
-          <div class="shot-tabs">
-            <button class="shot-tab active" data-shot-file="01-workbench.png" data-i18n="tab_wb">Workbench &amp; Objects</button>
-            <button class="shot-tab" data-shot-file="05-data-grid.png" data-i18n="tab_grid">Data Grid &amp; Filters</button>
-            <button class="shot-tab" data-shot-file="06-sql-editor.png" data-i18n="tab_sql">SQL Editor</button>
-            <button class="shot-tab" data-shot-file="07-table-designer.png" data-i18n="tab_design">Table Designer</button>
-            <button class="shot-tab" data-shot-file="08-backup-import.png" data-i18n="tab_imp">Backup &amp; Import</button>
+          <div class="shot-tabs" role="tablist" aria-label="BeagleDB interface screenshots">
+            <button class="shot-tab active" data-shot-file="01-workbench.png">Workbench &amp; Objects</button>
+            <button class="shot-tab" data-shot-file="05-data-grid.png">Data Grid &amp; Filters</button>
+            <button class="shot-tab" data-shot-file="06-sql-editor.png">SQL Editor</button>
+            <button class="shot-tab" data-shot-file="07-table-designer.png">Table Designer</button>
+            <button class="shot-tab" data-shot-file="08-backup-import.png">Backup &amp; Import</button>
           </div>
           <div class="shot-frame">
-            <img id="shotImg" src="./assets/en/01-workbench.png" alt="BeagleDB Screenshot" />
+            <img id="shotImg" src="./assets/en/01-workbench.png" alt="BeagleDB multi-engine database client workbench interface showing MySQL, PostgreSQL, SQLite, and Redis connections" loading="eager" />
           </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="sec-title">Everything you use every day, with zero paywalls.</h2>
+        <p class="sec-sub">
+          Engineered for huge production databases with tens of millions of rows, multi-hop SSH workflows, and instant daily productivity across macOS, Windows, and Linux.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="card-ico">📊</span>
+            <h3>Export &amp; Import Wizard (10 Formats)</h3>
+            <p>Export and import Excel (<code>.xlsx</code>/<code>.xls</code>), Apache Parquet, DBase (<code>.dbf</code>), CSV, TXT, JSON, XML, HTML, and SQL — with automatic New Table creation and 6 import modes.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico">⚡</span>
+            <h3>60fps Virtualized Data Grid</h3>
+            <p>Browse production tables with 16M+ rows effortlessly using Keyset pagination, visual Filter Builder, multi-column sorting, inline cell editing, and quick column profiling.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico">🔐</span>
+            <h3>SSH2 Tunnels &amp; OS Keychain Security</h3>
+            <p>Passwords and SSH passphrases encrypted natively in macOS Keychain, Windows Credential Manager, or Linux Secret Service. Private keys, <code>ssh-agent</code>, and auto-reconnect after sleep.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico">🌐</span>
+            <h3>Built-in Web / Tailscale Mode</h3>
+            <p>Toggle the embedded Web server in Settings and control BeagleDB from any PC, Mac, or iPad browser over your private Tailscale network using your host machine's SSH keys.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico">🔄</span>
+            <h3>Fast Migration from Navicat</h3>
+            <p>Import Navicat <code>.ncx</code> connection files directly, auto-discover existing <code>.sql</code> query folders, and export AES-256-GCM encrypted connection bundles for your team.</p>
+          </article>
+          <article class="card">
+            <span class="card-ico">🧩</span>
+            <h3>Pro Architecture &amp; Ops Tools Included</h3>
+            <p>Interactive ER Diagrams, Structure &amp; Data Diff/Sync, real-time Server Monitor, Find in Database, Data Dictionary generator, and built-in automatic update notifications.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section id="features">
+    <section id="compare" style="padding-top: 16px;">
       <div class="container">
-        <h2 class="sec-title" data-i18n="feat_title">Tutto quello che usi ogni giorno, senza blocchi.</h2>
-        <p class="sec-sub" data-i18n="feat_sub">
-          Progettato per lavorare su database enormi con milioni di righe, connessioni SSH multiple e flussi di lavoro rapidi.
+        <h2 class="sec-title">How BeagleDB Compares to Navicat, TablePlus, DBeaver &amp; DataGrip</h2>
+        <p class="sec-sub">
+          A factual side-by-side breakdown of licensing, supported engines, and pro features included out of the box.
         </p>
-
-        <div class="grid-3">
-          <div class="card">
-            <span class="card-ico">📊</span>
-            <h3 data-i18n="f1_t">Export &amp; Import Wizard (10 Formati)</h3>
-            <p data-i18n="f1_d">Esporta e importa direttamente Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML e SQL — con creazione automatica di nuove tabelle e 6 modalità di import.</p>
-          </div>
-          <div class="card">
-            <span class="card-ico">⚡</span>
-            <h3 data-i18n="f2_t">Griglia Virtualizzata ad Alte Prestazioni</h3>
-            <p data-i18n="f2_d">Naviga tabelle da decine di milioni di righe a 60fps con paginazione Keyset, Filter Builder visuale, ordinamento multi-colonna, modifica inline e profiling rapido.</p>
-          </div>
-          <div class="card">
-            <span class="card-ico">🔐</span>
-            <h3 data-i18n="f3_t">Tunnel SSH2 &amp; Portachiavi macOS</h3>
-            <p data-i18n="f3_d">Password e passphrase cifrate nativamente nel Keychain macOS. Tunnel SSH2 con chiavi private, ssh-agent e riconnessione automatica dopo lo standby.</p>
-          </div>
-          <div class="card">
-            <span class="card-ico">🌐</span>
-            <h3 data-i18n="f4_t">Modalità Web / Tailscale Integrata</h3>
-            <p data-i18n="f4_d">Attiva il server Web con un clic nelle Impostazioni e comanda BeagleDB dal browser di qualsiasi PC, Mac o iPad sulla tua rete privata Tailscale, usando le chiavi SSH del tuo Mac.</p>
-          </div>
-          <div class="card">
-            <span class="card-ico">🔄</span>
-            <h3 data-i18n="f5_t">Migrazione Rapida da Navicat</h3>
-            <p data-i18n="f5_d">Importa le connessioni da file .ncx, rileva automaticamente le cartelle di query .sql già presenti sul tuo Mac ed esporta backup cifrati AES-256-GCM per il tuo team.</p>
-          </div>
-          <div class="card">
-            <span class="card-ico">🔔</span>
-            <h3 data-i18n="f6_t">Aggiornamenti Automatici &amp; Strumenti Pro</h3>
-            <p data-i18n="f6_d">Diagramma ER interattivo, Confronto &amp; Sincronizzazione struttura/dati, Monitor Server, Ricerca nel Database, Dizionario Dati e notifiche di nuova versione integrate.</p>
-          </div>
+        <div class="table-wrap">
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th class="hl">BeagleDB</th>
+                <th>Navicat Premium</th>
+                <th>TablePlus</th>
+                <th>DBeaver CE</th>
+                <th>DataGrip</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pricing</td>
+                <td class="hl"><span class="yes">100% Free (Unlimited)</span></td>
+                <td>Paid (~$69.99/mo or ~$1,399)</td>
+                <td>Free tier capped (2 tabs); Pro ~$99+</td>
+                <td>Free CE (Pro ~$110–$250/yr)</td>
+                <td>Paid (~$99–$229/yr)</td>
+              </tr>
+              <tr>
+                <td>SQL + NoSQL (MySQL, PG, SQLite, MSSQL, MongoDB, Redis)</td>
+                <td class="hl"><span class="yes">All 7 included free</span></td>
+                <td>All included (paid)</td>
+                <td>Limited in free tier</td>
+                <td>MongoDB &amp; Redis require paid Pro</td>
+                <td>Paid</td>
+              </tr>
+              <tr>
+                <td>Excel (.xlsx) &amp; Apache Parquet Import/Export</td>
+                <td class="hl"><span class="yes">Built-in free</span></td>
+                <td>Built-in (paid)</td>
+                <td>CSV / SQL focus</td>
+                <td>Requires paid Pro</td>
+                <td>Plugins / limited</td>
+              </tr>
+              <tr>
+                <td>Direct Navicat .ncx Import</td>
+                <td class="hl"><span class="yes">Built-in</span></td>
+                <td>Native</td>
+                <td>No</td>
+                <td>No</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Built-in Web / Tailscale Remote Mode</td>
+                <td class="hl"><span class="yes">Built-in (1-click)</span></td>
+                <td>Separate cloud product</td>
+                <td>No</td>
+                <td>Separate CloudBeaver server</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Runtime &amp; Footprint</td>
+                <td class="hl"><span class="yes">Fast Desktop (No JVM)</span></td>
+                <td>Native Desktop</td>
+                <td>Native Desktop</td>
+                <td>Heavy Java / Eclipse JVM</td>
+                <td>Heavy IntelliJ JVM</td>
+              </tr>
+              <tr>
+                <td>Platforms</td>
+                <td class="hl">macOS (Apple Notarized), Windows, Linux</td>
+                <td>macOS, Windows, Linux</td>
+                <td>macOS, Windows, Linux</td>
+                <td>macOS, Windows, Linux</td>
+                <td>macOS, Windows, Linux</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
     <section id="install" style="padding-top: 20px;">
       <div class="container">
-        <h2 class="sec-title" data-i18n="inst_title">Installazione (macOS &amp; Linux)</h2>
-        <p class="sec-sub" data-i18n="inst_sub">
-          Su macOS apri il .dmg e trascina BeagleDB in Applicazioni. Su Linux installa il .deb oppure avvia direttamente l'AppImage.
+        <h2 class="sec-title">Installation (macOS, Windows &amp; Linux)</h2>
+        <p class="sec-sub">
+          Choose the official package for your OS — Apple-notarized <code>.dmg</code> on macOS, Setup <code>.exe</code> on Windows, or Snap Store / <code>.deb</code> / <code>.AppImage</code> on Linux.
         </p>
         <div class="tip-box">
-          <h3 data-i18n="gate_t">✅ Firmato e Notarizzato Apple (macOS)</h3>
+          <h3>✅ macOS — Signed &amp; Notarized by Apple (Apple Silicon M1–M4 &amp; Intel)</h3>
           <ol>
-            <li data-i18n="gate_1">BeagleDB per macOS (sia Apple Silicon M1–M4 che Intel x64) è ufficialmente firmato e notarizzato con certificato Apple Developer ID.</li>
-            <li data-i18n="gate_2">Apri il file .dmg, trascina BeagleDB in Applicazioni e avvialo subito: nessun blocco Gatekeeper e nessun comando da Terminale richiesto.</li>
-            <li data-i18n="gate_3">Tutti gli aggiornamenti futuri mantengono automaticamente intatte le tue connessioni, le password nel Portachiavi e le query salvate.</li>
+            <li>BeagleDB for macOS (both Apple Silicon and Intel x64) is officially code-signed and notarized with an Apple Developer ID certificate.</li>
+            <li>Open the <code>.dmg</code> installer, drag BeagleDB into <strong>Applications</strong>, and launch immediately — zero Gatekeeper warnings and no Terminal commands needed.</li>
+            <li>All future updates automatically preserve your saved connections, Keychain passwords, and SQL queries.</li>
           </ol>
         </div>
         <div class="tip-box" style="margin-top: 16px;">
-          <h3 data-i18n="win_t">Installazione su Windows 10 / 11 (64-bit)</h3>
+          <h3>🪟 Windows 10 / 11 (64-bit)</h3>
           <ol>
-            <li data-i18n="win_1">Avvia BeagleDB-1.0.1-Setup-x64.exe e segui la procedura guidata (crea automaticamente il collegamento sul Desktop e nel menu Start).</li>
-            <li data-i18n="win_2">Al primo avvio Windows SmartScreen potrebbe mostrare un avviso (progetto indipendente gratuito): clicca "Ulteriori informazioni" → "Esegui comunque".</li>
+            <li>Run <code>BeagleDB-1.0.1-Setup-x64.exe</code> and follow the setup wizard (automatically creates Desktop &amp; Start Menu shortcuts).</li>
+            <li>BeagleDB is also submitted to the <strong>Microsoft Store</strong> and <strong>winget</strong> (<code>ErnestoSidoti.BeagleDB</code>).</li>
+            <li>If Windows SmartScreen shows a notice on first launch of the standalone installer, click <strong>More info</strong> → <strong>Run anyway</strong>.</li>
           </ol>
         </div>
         <div class="tip-box" style="margin-top: 16px;">
-          <h3 data-i18n="linux_t">Installazione su Linux (Ubuntu, Debian, Mint, Fedora, Arch)</h3>
+          <h3>🐧 Linux (Ubuntu, Debian, Mint, Fedora, Arch)</h3>
           <ol>
-            <li data-i18n="linux_1">Ubuntu / Debian / Linux Mint (.deb): doppio clic sul file .deb oppure da Terminale: sudo apt install ./BeagleDB-1.0.0-amd64.deb</li>
-            <li data-i18n="linux_2">Qualsiasi distribuzione (.AppImage): rendi eseguibile il file e avvialo con: chmod +x BeagleDB-1.0.0-x86_64.AppImage &amp;&amp; ./BeagleDB-1.0.0-x86_64.AppImage</li>
-            <li data-i18n="linux_3">Se su Ubuntu 24.04 l'AppImage richiede FUSE, installa libfuse2t64 (sudo apt install libfuse2t64) oppure usa direttamente il pacchetto .deb.</li>
+            <li><strong>Ubuntu Snap Store (Recommended):</strong> <code>sudo snap install beagledb</code> — or view on <a href="https://snapcraft.io/beagledb" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:underline;">snapcraft.io/beagledb</a>.</li>
+            <li><strong>Ubuntu / Debian / Linux Mint (.deb):</strong> double-click the <code>.deb</code> package or run <code>sudo apt install ./BeagleDB-1.0.1-amd64.deb</code>.</li>
+            <li><strong>Any Linux distro (.AppImage):</strong> run <code>chmod +x BeagleDB-1.0.1-x86_64.AppImage &amp;&amp; ./BeagleDB-1.0.1-x86_64.AppImage</code> (if Ubuntu 24.04+ requests FUSE, install <code>libfuse2t64</code> or use Snap / <code>.deb</code>).</li>
           </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" style="padding-top: 20px;">
+      <div class="container">
+        <h2 class="sec-title">Frequently Asked Questions</h2>
+        <p class="sec-sub">Clear, direct answers about pricing, compatibility, security, and performance.</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Is BeagleDB really 100% free with no limits or subscriptions?</summary>
+            <p>Yes. BeagleDB is completely free forever with zero paywalls, no trial expiration, no cap on open tabs, filters, connections, or database engines. All 7 engines (MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB, Redis) and Pro tools like ER Diagrams, Structure/Data Sync, and Excel/Parquet export are included for free.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is BeagleDB a good free alternative to Navicat Premium, TablePlus, or DBeaver?</summary>
+            <p>Yes. BeagleDB was designed to provide the familiar, fast workflow of Navicat Premium and TablePlus without subscriptions or free-tier tab limits, and without DBeaver's heavy Java/JVM footprint. It even imports Navicat <code>.ncx</code> connection files directly.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Is BeagleDB signed and notarized by Apple for macOS?</summary>
+            <p>Yes. Both macOS Apple Silicon (M1–M4) and macOS Intel (<code>.dmg</code>) installers are officially code-signed and notarized with an Apple Developer ID certificate, so they open cleanly with zero Gatekeeper warnings.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I install BeagleDB on Linux and Windows?</summary>
+            <p>On Linux, install directly from the official Ubuntu Snap Store with <code>sudo snap install beagledb</code>, or download the <code>.deb</code> package (Ubuntu/Debian/Mint) or universal <code>.AppImage</code>. On Windows 10/11 (64-bit), run the Setup <code>.exe</code> installer (also submitted to the Microsoft Store and <code>winget</code>).</p>
+          </details>
+          <details class="faq-item">
+            <summary>Can BeagleDB handle very large tables and SSH tunnels?</summary>
+            <p>Yes. BeagleDB uses a 60fps virtualized data grid with Keyset pagination tested on production tables with over 16 million rows, paired with native SSH2 tunneling, private key / <code>ssh-agent</code> support, OS keychain credential encryption, and automatic reconnect after sleep.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does BeagleDB Web / Tailscale remote mode work?</summary>
+            <p>You can enable the embedded Web server with one click in Settings, then access BeagleDB from any browser on a laptop, desktop, or iPad over your private Tailscale or LAN network while reusing your host machine's SSH keys without exposing database ports to the public internet.</p>
+          </details>
         </div>
       </div>
     </section>
@@ -505,9 +849,9 @@
       <div class="container">
         <div class="donate-banner">
           <div class="donate-text">
-            <h2 data-i18n="don_title">❤️ Supporta BeagleDB &amp; Unisciti alla Community</h2>
-            <p data-i18n="don_sub">
-              BeagleDB è gratuito e senza limitazioni. Se ti aiuta nel lavoro di tutti i giorni, supporta lo sviluppo e la versione Windows con una donazione libera su PayPal, oppure segui il progetto su GitHub (<strong>Watch → Releases &amp; Discussions</strong>) per ricevere le novità via email!
+            <h2>❤️ Support BeagleDB &amp; Join the Community</h2>
+            <p>
+              BeagleDB is 100% free and unlimited on macOS, Windows &amp; Linux. If it saves you time every day, support ongoing development with a voluntary PayPal donation, or click <strong>Watch → Releases &amp; Discussions</strong> on GitHub to get email updates!
             </p>
           </div>
           <div class="donate-controls">
@@ -515,13 +859,13 @@
               <button class="amt-btn" data-amt="5">5 €</button>
               <button class="amt-btn active" data-amt="10">10 €</button>
               <button class="amt-btn" data-amt="25">25 €</button>
-              <button class="amt-btn" data-amt="" data-i18n="amt_custom">Libera</button>
+              <button class="amt-btn" data-amt="">Custom</button>
             </div>
             <a id="paypalBtn" href="https://paypal.me/sidoti/10" target="_blank" rel="noopener" class="btn btn-paypal">
-              <span data-i18n="btn_paypal">Dona con</span> <i>Pay<span style="color:#0070ba">Pal</span></i>
+              <span>Donate with</span> <i>Pay<span style="color:#0070ba">Pal</span></i>
             </a>
-            <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_join_forum">
-              💬 Entra nel Forum
+            <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary">
+              💬 Join Forum
             </a>
           </div>
         </div>
@@ -534,11 +878,14 @@
       <div class="links">
         <a href="https://github.com/ernestosidoti/beagledb" target="_blank" rel="noopener">GitHub</a>
         <a href="https://github.com/ernestosidoti/beagledb/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://snapcraft.io/beagledb" target="_blank" rel="noopener">Ubuntu Snap Store</a>
         <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener">Forum &amp; Discussions</a>
-        <a href="./BeagleDB-Manual.html" data-i18n="nav_manual">Manuale</a>
+        <a href="./BeagleDB-Manual.html">Manual</a>
+        <a href="./it/" hreflang="it">Italiano</a>
+        <a href="./llms.txt">llms.txt</a>
         <a href="https://paypal.me/sidoti/10" target="_blank" rel="noopener">PayPal</a>
       </div>
-      <div>BeagleDB • Made with ❤️ by Ernesto Sidoti</div>
+      <div>BeagleDB v1.0.1 • Made with ❤️ by Ernesto Sidoti</div>
     </div>
   </footer>
 
@@ -574,24 +921,17 @@
           else if (armDmg) navBtn.href = armDmg.browser_download_url;
         }
         if (meta) {
-          meta.setAttribute('data-version', rel.tag_name);
-          updateMetaText();
+          meta.textContent = 'Version ' + rel.tag_name + ' • macOS (Signed & Notarized by Apple) • Windows (x64) • Linux (Snap / .deb / .AppImage)';
         }
       })
       .catch(function() {});
 
-    // 2. Screenshot tabs (localized EN / IT assets)
-    var currentShotFile = '01-workbench.png';
-    function updateShotImg() {
-      var prefix = currentLang === 'en' ? './assets/en/' : './assets/';
-      document.getElementById('shotImg').src = prefix + currentShotFile;
-    }
+    // 2. Screenshot tabs (English assets)
     document.querySelectorAll('.shot-tab').forEach(function(btn) {
       btn.addEventListener('click', function() {
         document.querySelectorAll('.shot-tab').forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        currentShotFile = btn.getAttribute('data-shot-file');
-        updateShotImg();
+        document.getElementById('shotImg').src = './assets/en/' + btn.getAttribute('data-shot-file');
       });
     });
 
@@ -604,150 +944,6 @@
         document.getElementById('paypalBtn').href = amt ? 'https://paypal.me/sidoti/' + amt : 'https://paypal.me/sidoti';
       });
     });
-
-    // 4. Bilingual EN (primary) / IT toggle
-    var currentLang = 'en';
-    var I18N = {
-      it: {
-        nav_features: 'Funzionalità',
-        nav_install: 'Installazione',
-        nav_manual: 'Manuale',
-        nav_forum: 'Community & Forum',
-        nav_support: 'Supporta',
-        nav_dl: 'Scarica',
-        hero_badge: '100% Gratuito • Senza Abbonamenti • macOS, Windows & Linux',
-        hero_title: 'Il client database veloce e gratuito che conosci già.',
-        hero_sub: "Gestisci MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con un'interfaccia nativa curata, Export/Import diretto Excel & Parquet, tunnel SSH2 e accesso remoto Web/Tailscale.",
-        btn_download: 'macOS Apple Silicon (M1–M4)',
-        btn_download_intel: 'macOS Intel (.dmg)',
-        btn_download_win: 'Windows (.exe)',
-        btn_download_linux_appimage: 'Linux (.AppImage)',
-        btn_download_linux_deb: 'Linux Ubuntu/Debian (.deb)',
-        btn_manual: '📖 Manuale Online (IT / EN)',
-        btn_forum: '💬 Community & Forum',
-        tab_wb: 'Workbench & Oggetti',
-        tab_grid: 'Griglia Dati & Filtri',
-        tab_sql: 'Editor SQL',
-        tab_design: 'Designer Tabelle',
-        tab_imp: 'Backup & Import',
-        feat_title: 'Tutto quello che usi ogni giorno, senza blocchi.',
-        feat_sub: 'Progettato per lavorare su database enormi con milioni di righe, connessioni SSH multiple e flussi di lavoro rapidi.',
-        f1_t: 'Export & Import Wizard (10 Formati)',
-        f1_d: 'Esporta e importa direttamente Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML e SQL — con creazione automatica di nuove tabelle e 6 modalità di import.',
-        f2_t: 'Griglia Virtualizzata ad Alte Prestazioni',
-        f2_d: 'Naviga tabelle da decine di milioni di righe a 60fps con paginazione Keyset, Filter Builder visuale, ordinamento multi-colonna, modifica inline e profiling rapido.',
-        f3_t: 'Tunnel SSH2 & Portachiavi macOS',
-        f3_d: 'Password e passphrase cifrate nativamente nel Keychain macOS. Tunnel SSH2 con chiavi private, ssh-agent e riconnessione automatica dopo lo standby.',
-        f4_t: 'Modalità Web / Tailscale Integrata',
-        f4_d: 'Attiva il server Web con un clic nelle Impostazioni e comanda BeagleDB dal browser di qualsiasi PC, Mac o iPad sulla tua rete privata Tailscale, usando le chiavi SSH del tuo Mac.',
-        f5_t: 'Migrazione Rapida da Navicat',
-        f5_d: 'Importa le connessioni da file .ncx, rileva automaticamente le cartelle di query .sql già presenti sul tuo Mac ed esporta backup cifrati AES-256-GCM per il tuo team.',
-        f6_t: 'Aggiornamenti Automatici & Strumenti Pro',
-        f6_d: 'Diagramma ER interattivo, Confronto & Sincronizzazione struttura/dati, Monitor Server, Ricerca nel Database, Dizionario Dati e notifiche di nuova versione integrate.',
-        inst_title: 'Installazione (macOS, Windows & Linux)',
-        inst_sub: 'Scegli il pacchetto per il tuo sistema operativo: .dmg su macOS, Setup .exe su Windows, .deb o .AppImage su Linux.',
-        gate_t: '✅ Firmato e Notarizzato Apple (macOS)',
-        gate_1: 'BeagleDB per macOS (sia Apple Silicon M1–M4 che Intel x64) è ufficialmente firmato e notarizzato con certificato Apple Developer ID.',
-        gate_2: 'Apri il file .dmg, trascina BeagleDB in Applicazioni e avvialo subito: nessun blocco Gatekeeper e nessun comando da Terminale richiesto.',
-        gate_3: 'Tutti gli aggiornamenti futuri mantengono automaticamente intatte le tue connessioni, le password nel Portachiavi e le query salvate.',
-        win_t: 'Installazione su Windows 10 / 11 (64-bit)',
-        win_1: 'Avvia BeagleDB-1.0.1-Setup-x64.exe e segui la procedura guidata (crea automaticamente il collegamento sul Desktop e nel menu Start).',
-        win_2: 'Al primo avvio Windows SmartScreen potrebbe mostrare un avviso (progetto indipendente gratuito): clicca "Ulteriori informazioni" → "Esegui comunque".',
-        linux_t: 'Installazione su Linux (Ubuntu, Debian, Mint, Fedora, Arch)',
-        linux_1: 'Ubuntu / Debian / Linux Mint (.deb): doppio clic sul file .deb oppure da Terminale: sudo apt install ./BeagleDB-1.0.1-amd64.deb',
-        linux_2: 'Qualsiasi distribuzione (.AppImage): rendi eseguibile il file e avvialo con: chmod +x BeagleDB-1.0.1-x86_64.AppImage && ./BeagleDB-1.0.1-x86_64.AppImage',
-        linux_3: 'Se su Ubuntu 24.04 l\'AppImage richiede FUSE, installa libfuse2t64 (sudo apt install libfuse2t64) oppure usa direttamente il pacchetto .deb.',
-        don_title: '❤️ Supporta BeagleDB & Unisciti alla Community',
-        don_sub: 'BeagleDB è gratuito e senza limitazioni su macOS, Windows e Linux. Se ti aiuta nel lavoro di tutti i giorni, supporta lo sviluppo continuo con una donazione libera su PayPal, oppure clicca Watch → Releases & Discussions su GitHub per ricevere tutte le novità via email!',
-        amt_custom: 'Libera',
-        btn_paypal: 'Dona con',
-        btn_join_forum: '💬 Entra nel Forum'
-      },
-      en: {
-        nav_features: 'Features',
-        nav_install: 'Install',
-        nav_manual: 'Manual',
-        nav_forum: 'Community & Forum',
-        nav_support: 'Support',
-        nav_dl: 'Download',
-        hero_badge: '100% Free • Zero Subscriptions • macOS, Windows & Linux',
-        hero_title: 'The fast, free database client that feels right at home.',
-        hero_sub: 'Manage MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB and Redis with a native-feeling UI, direct Excel & Parquet Export/Import, SSH2 tunnels and Web/Tailscale remote mode.',
-        btn_download: 'macOS Apple Silicon (M1–M4)',
-        btn_download_intel: 'macOS Intel (.dmg)',
-        btn_download_win: 'Windows (.exe)',
-        btn_download_linux_appimage: 'Linux (.AppImage)',
-        btn_download_linux_deb: 'Linux Ubuntu/Debian (.deb)',
-        btn_manual: '📖 Online Manual (IT / EN)',
-        btn_forum: '💬 Community & Forum',
-        tab_wb: 'Workbench & Objects',
-        tab_grid: 'Data Grid & Filters',
-        tab_sql: 'SQL Editor',
-        tab_design: 'Table Designer',
-        tab_imp: 'Backup & Import',
-        feat_title: 'Everything you use every day, with zero paywalls.',
-        feat_sub: 'Built for huge databases with millions of rows, multi-hop SSH workflows, and instant daily productivity.',
-        f1_t: 'Export & Import Wizard (10 Formats)',
-        f1_d: 'Export and import Excel (.xlsx/.xls), Apache Parquet, DBase (.dbf), CSV, TXT, JSON, XML, HTML and SQL — with automatic New Table creation and 6 import modes.',
-        f2_t: '60fps Virtualized Data Grid',
-        f2_d: 'Browse tens of millions of rows effortlessly with Keyset pagination, visual Filter Builder, multi-column sorting, inline editing and quick profiling.',
-        f3_t: 'SSH2 Tunnels & macOS Keychain',
-        f3_d: 'Passwords and passphrases encrypted natively in macOS Keychain. Built-in SSH2 tunneling with private keys, ssh-agent and automatic reconnect after sleep.',
-        f4_t: 'Built-in Web / Tailscale Mode',
-        f4_d: 'Toggle the embedded Web server in Settings and control BeagleDB from any PC, Mac or iPad browser on your private Tailscale network using your Mac SSH keys.',
-        f5_t: 'Fast Migration from Navicat',
-        f5_d: 'Import .ncx connections, auto-discover existing .sql query folders on your Mac, and export AES-256-GCM encrypted connection bundles for your team.',
-        f6_t: 'Update Notifier & Pro Tools',
-        f6_d: 'Interactive ER Diagrams, Structure & Data Sync, Server Monitor, Find in Database, Data Dictionary and automatic update notifications.',
-        inst_title: 'Installation (macOS, Windows & Linux)',
-        inst_sub: 'Choose the installer for your OS: .dmg on macOS, Setup .exe on Windows, .deb or .AppImage on Linux.',
-        gate_t: '✅ Signed & Notarized by Apple (macOS)',
-        gate_1: 'BeagleDB for macOS (both Apple Silicon M1–M4 and Intel x64) is officially code-signed and notarized with an Apple Developer ID certificate.',
-        gate_2: 'Open the .dmg installer, drag BeagleDB into Applications, and launch immediately — zero Gatekeeper warnings and no Terminal commands needed.',
-        gate_3: 'All future updates preserve your saved connections, Keychain passwords and SQL queries automatically.',
-        win_t: 'Windows 10 / 11 Installation (64-bit)',
-        win_1: 'Run BeagleDB-1.0.1-Setup-x64.exe and follow the setup wizard (automatically creates Desktop & Start Menu shortcuts).',
-        win_2: 'On first launch, Windows SmartScreen may show a notice for unsigned independent apps: click "More info" → "Run anyway".',
-        linux_t: 'Linux Installation (Ubuntu, Debian, Mint, Fedora, Arch)',
-        linux_1: 'Ubuntu / Debian / Linux Mint (.deb): double-click the .deb package or run: sudo apt install ./BeagleDB-1.0.1-amd64.deb',
-        linux_2: 'Any Linux distro (.AppImage): make executable and launch: chmod +x BeagleDB-1.0.1-x86_64.AppImage && ./BeagleDB-1.0.1-x86_64.AppImage',
-        linux_3: 'On Ubuntu 24.04+, if AppImage asks for FUSE, run sudo apt install libfuse2t64 or simply install the .deb package.',
-        don_title: '❤️ Support BeagleDB & Join the Community',
-        don_sub: 'BeagleDB is 100% free and unlimited on macOS, Windows & Linux. If it saves you time every day, support ongoing development via PayPal, or click Watch → Releases & Discussions on GitHub to get email updates!',
-        amt_custom: 'Custom',
-        btn_paypal: 'Donate with',
-        btn_join_forum: '💬 Join Forum'
-      }
-    };
-
-    function updateMetaText() {
-      var meta = document.getElementById('releaseMeta');
-      if (!meta) return;
-      var ver = meta.getAttribute('data-version') || 'v1.0.1';
-      meta.textContent = currentLang === 'it'
-        ? 'Versione ' + ver + ' • macOS (Apple Silicon & Intel) • Windows (x64) • Linux (.deb / .AppImage)'
-        : 'Version ' + ver + ' • macOS (Apple Silicon & Intel) • Windows (x64) • Linux (.deb / .AppImage)';
-    }
-
-    function applyLang(lang) {
-      currentLang = lang;
-      document.documentElement.lang = lang;
-      var dict = I18N[lang];
-      document.querySelectorAll('[data-i18n]').forEach(function(el) {
-        var k = el.getAttribute('data-i18n');
-        if (dict[k]) el.textContent = dict[k];
-      });
-      document.getElementById('langToggle').textContent = lang === 'en' ? 'IT' : 'EN';
-      updateMetaText();
-      updateShotImg();
-    }
-
-    document.getElementById('langToggle').addEventListener('click', function() {
-      applyLang(currentLang === 'en' ? 'it' : 'en');
-    });
-
-    // Initialize default English UI immediately
-    applyLang('en');
   </script>
 </body>
 </html>
