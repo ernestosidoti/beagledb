@@ -380,17 +380,23 @@
         </p>
 
         <div class="hero-cta">
-          <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary">
-            ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">Download for Apple Silicon (M1–M4)</span>
+          <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-arm64.dmg" class="btn btn-primary">
+            ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">macOS Apple Silicon (M1–M4)</span>
           </a>
-          <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-secondary">
-            ⬇ <span data-i18n="btn_download_intel">Download for Intel Mac (.dmg)</span>
+          <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x64.dmg" class="btn btn-secondary">
+            ⬇ <span data-i18n="btn_download_intel">macOS Intel (.dmg)</span>
+          </a>
+          <a id="heroDownloadLinuxAppImageBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x86_64.AppImage" class="btn btn-secondary">
+            🐧 <span data-i18n="btn_download_linux_appimage">Linux (.AppImage)</span>
+          </a>
+          <a id="heroDownloadLinuxDebBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-amd64.deb" class="btn btn-secondary">
+            🐧 <span data-i18n="btn_download_linux_deb">Linux Ubuntu/Debian (.deb)</span>
           </a>
           <a href="./BeagleDB-Manual.html" class="btn btn-secondary" data-i18n="btn_manual">📖 Online Manual (EN / IT)</a>
           <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_forum">💬 Community &amp; Forum</a>
         </div>
         <div id="releaseMeta" class="hero-meta" data-i18n="hero_meta">
-          Versione v1.0.0 • macOS Apple Silicon (ARM64) • Versione Windows in arrivo
+          Version v1.0.0 • macOS (Apple Silicon &amp; Intel) &amp; Linux (x64 AppImage / .deb) • Windows coming soon
         </div>
 
         <div class="engines">
@@ -462,9 +468,9 @@
 
     <section id="install" style="padding-top: 20px;">
       <div class="container">
-        <h2 class="sec-title" data-i18n="inst_title">Installazione su macOS</h2>
+        <h2 class="sec-title" data-i18n="inst_title">Installazione (macOS &amp; Linux)</h2>
         <p class="sec-sub" data-i18n="inst_sub">
-          Apri il file .dmg e trascina BeagleDB nella cartella Applicazioni.
+          Su macOS apri il .dmg e trascina BeagleDB in Applicazioni. Su Linux installa il .deb oppure avvia direttamente l'AppImage.
         </p>
         <div class="tip-box">
           <h3 data-i18n="gate_t">Nota al primo avvio (macOS Gatekeeper)</h3>
@@ -472,6 +478,14 @@
             <li data-i18n="gate_1">BeagleDB è un progetto indipendente gratuito non ancora firmato con certificato Apple Developer: al primo avvio macOS potrebbe mostrare un avviso di sicurezza.</li>
             <li data-i18n="gate_2">Apri <strong>Impostazioni di Sistema → Privacy e sicurezza</strong>, scorri in fondo e clicca <strong>Apri comunque</strong> (oppure esegui da Terminale: <code>xattr -cr /Applications/BeagleDB.app</code>).</li>
             <li data-i18n="gate_3">Tutti gli aggiornamenti futuri mantengono automaticamente intatte le tue connessioni, le password nel Portachiavi e le query salvate.</li>
+          </ol>
+        </div>
+        <div class="tip-box" style="margin-top: 16px;">
+          <h3 data-i18n="linux_t">Installazione su Linux (Ubuntu, Debian, Mint, Fedora, Arch)</h3>
+          <ol>
+            <li data-i18n="linux_1">Ubuntu / Debian / Linux Mint (.deb): doppio clic sul file .deb oppure da Terminale: sudo apt install ./BeagleDB-1.0.0-amd64.deb</li>
+            <li data-i18n="linux_2">Qualsiasi distribuzione (.AppImage): rendi eseguibile il file e avvialo con: chmod +x BeagleDB-1.0.0-x86_64.AppImage &amp;&amp; ./BeagleDB-1.0.0-x86_64.AppImage</li>
+            <li data-i18n="linux_3">Se su Ubuntu 24.04 l'AppImage richiede FUSE, installa libfuse2t64 (sudo apt install libfuse2t64) oppure usa direttamente il pacchetto .deb.</li>
           </ol>
         </div>
       </div>
@@ -519,7 +533,7 @@
   </footer>
 
   <script>
-    // 1. Dynamic latest release lookup from GitHub Releases API (Apple Silicon + Intel Mac)
+    // 1. Dynamic latest release lookup from GitHub Releases API (macOS Apple Silicon + Intel + Linux)
     fetch('https://api.github.com/repos/ernestosidoti/beagledb/releases/latest')
       .then(function(r) { return r.ok ? r.json() : null; })
       .then(function(rel) {
@@ -527,16 +541,26 @@
         var assets = rel.assets || [];
         var armDmg = assets.find(function(a) { return /arm64.*\.dmg$/i.test(a.name); }) || assets.find(function(a) { return /\.dmg$/i.test(a.name); });
         var x64Dmg = assets.find(function(a) { return /x64.*\.dmg$/i.test(a.name); });
+        var linuxAppImage = assets.find(function(a) { return /\.AppImage$/i.test(a.name); });
+        var linuxDeb = assets.find(function(a) { return /\.deb$/i.test(a.name); });
         var heroBtn = document.getElementById('heroDownloadBtn');
         var intelBtn = document.getElementById('heroDownloadIntelBtn');
+        var linuxAppBtn = document.getElementById('heroDownloadLinuxAppImageBtn');
+        var linuxDebBtn = document.getElementById('heroDownloadLinuxDebBtn');
         var navBtn = document.getElementById('navDownload');
         var meta = document.getElementById('releaseMeta');
         if (heroBtn && armDmg) heroBtn.href = armDmg.browser_download_url;
-        if (navBtn && armDmg) navBtn.href = armDmg.browser_download_url;
         if (intelBtn && x64Dmg) intelBtn.href = x64Dmg.browser_download_url;
+        if (linuxAppBtn && linuxAppImage) linuxAppBtn.href = linuxAppImage.browser_download_url;
+        if (linuxDebBtn && linuxDeb) linuxDebBtn.href = linuxDeb.browser_download_url;
+        if (navBtn) {
+          var isLinux = /linux/i.test(navigator.platform || navigator.userAgent || '');
+          if (isLinux && linuxDeb) navBtn.href = linuxDeb.browser_download_url;
+          else if (isLinux && linuxAppImage) navBtn.href = linuxAppImage.browser_download_url;
+          else if (armDmg) navBtn.href = armDmg.browser_download_url;
+        }
         if (meta) {
-          var mb = armDmg && armDmg.size ? ' • ' + Math.round(armDmg.size / 1048576) + ' MB' : '';
-          meta.setAttribute('data-version', rel.tag_name + mb);
+          meta.setAttribute('data-version', rel.tag_name);
           updateMetaText();
         }
       })
@@ -577,11 +601,13 @@
         nav_forum: 'Community & Forum',
         nav_support: 'Supporta',
         nav_dl: 'Scarica',
-        hero_badge: '100% Gratuito • Senza Abbonamenti • macOS Apple Silicon & Intel',
+        hero_badge: '100% Gratuito • Senza Abbonamenti • macOS & Linux',
         hero_title: 'Il client database veloce e gratuito che conosci già.',
         hero_sub: "Gestisci MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con un'interfaccia nativa curata, Export/Import diretto Excel & Parquet, tunnel SSH2 e accesso remoto Web/Tailscale.",
-        btn_download: 'Scarica per Apple Silicon (M1–M4)',
-        btn_download_intel: 'Scarica per Mac Intel (.dmg)',
+        btn_download: 'macOS Apple Silicon (M1–M4)',
+        btn_download_intel: 'macOS Intel (.dmg)',
+        btn_download_linux_appimage: 'Linux (.AppImage)',
+        btn_download_linux_deb: 'Linux Ubuntu/Debian (.deb)',
         btn_manual: '📖 Manuale Online (IT / EN)',
         btn_forum: '💬 Community & Forum',
         tab_wb: 'Workbench & Oggetti',
@@ -603,12 +629,16 @@
         f5_d: 'Importa le connessioni da file .ncx, rileva automaticamente le cartelle di query .sql già presenti sul tuo Mac ed esporta backup cifrati AES-256-GCM per il tuo team.',
         f6_t: 'Aggiornamenti Automatici & Strumenti Pro',
         f6_d: 'Diagramma ER interattivo, Confronto & Sincronizzazione struttura/dati, Monitor Server, Ricerca nel Database, Dizionario Dati e notifiche di nuova versione integrate.',
-        inst_title: 'Installazione su macOS',
-        inst_sub: 'Apri il file .dmg e trascina BeagleDB nella cartella Applicazioni.',
+        inst_title: 'Installazione (macOS & Linux)',
+        inst_sub: 'Su macOS apri il file .dmg e trascina BeagleDB in Applicazioni. Su Linux usa il pacchetto .deb oppure avvia direttamente l\'AppImage.',
         gate_t: 'Nota al primo avvio (macOS Gatekeeper)',
         gate_1: 'BeagleDB è un progetto indipendente gratuito non ancora firmato con certificato Apple Developer: al primo avvio macOS potrebbe mostrare un avviso di sicurezza.',
         gate_2: 'Apri Impostazioni di Sistema → Privacy e sicurezza, scorri in fondo e clicca Apri comunque (oppure da Terminale: xattr -cr /Applications/BeagleDB.app).',
         gate_3: 'Tutti gli aggiornamenti futuri mantengono automaticamente intatte le tue connessioni, le password nel Portachiavi e le query salvate.',
+        linux_t: 'Installazione su Linux (Ubuntu, Debian, Mint, Fedora, Arch)',
+        linux_1: 'Ubuntu / Debian / Linux Mint (.deb): doppio clic sul file .deb oppure da Terminale: sudo apt install ./BeagleDB-1.0.0-amd64.deb',
+        linux_2: 'Qualsiasi distribuzione (.AppImage): rendi eseguibile il file e avvialo con: chmod +x BeagleDB-1.0.0-x86_64.AppImage && ./BeagleDB-1.0.0-x86_64.AppImage',
+        linux_3: 'Se su Ubuntu 24.04 l\'AppImage richiede FUSE, installa libfuse2t64 (sudo apt install libfuse2t64) oppure usa direttamente il pacchetto .deb.',
         don_title: '❤️ Supporta BeagleDB & Unisciti alla Community',
         don_sub: 'BeagleDB è gratuito e senza limitazioni. Se ti aiuta nel lavoro di tutti i giorni, supporta lo sviluppo e la versione Windows con una donazione libera su PayPal, oppure clicca Watch → Releases & Discussions su GitHub per ricevere tutte le novità via email!',
         amt_custom: 'Libera',
@@ -622,11 +652,13 @@
         nav_forum: 'Community & Forum',
         nav_support: 'Support',
         nav_dl: 'Download',
-        hero_badge: '100% Free • Zero Subscriptions • macOS Apple Silicon & Intel',
+        hero_badge: '100% Free • Zero Subscriptions • macOS & Linux',
         hero_title: 'The fast, free database client that feels right at home.',
         hero_sub: 'Manage MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB and Redis with a native-feeling UI, direct Excel & Parquet Export/Import, SSH2 tunnels and Web/Tailscale remote mode.',
-        btn_download: 'Download for Apple Silicon (M1–M4)',
-        btn_download_intel: 'Download for Intel Mac (.dmg)',
+        btn_download: 'macOS Apple Silicon (M1–M4)',
+        btn_download_intel: 'macOS Intel (.dmg)',
+        btn_download_linux_appimage: 'Linux (.AppImage)',
+        btn_download_linux_deb: 'Linux Ubuntu/Debian (.deb)',
         btn_manual: '📖 Online Manual (IT / EN)',
         btn_forum: '💬 Community & Forum',
         tab_wb: 'Workbench & Objects',
@@ -648,12 +680,16 @@
         f5_d: 'Import .ncx connections, auto-discover existing .sql query folders on your Mac, and export AES-256-GCM encrypted connection bundles for your team.',
         f6_t: 'Update Notifier & Pro Tools',
         f6_d: 'Interactive ER Diagrams, Structure & Data Sync, Server Monitor, Find in Database, Data Dictionary and automatic update notifications.',
-        inst_title: 'macOS Installation',
-        inst_sub: 'Open the .dmg installer and drag BeagleDB into your Applications folder.',
+        inst_title: 'Installation (macOS & Linux)',
+        inst_sub: 'On macOS open the .dmg installer and drag BeagleDB to Applications. On Linux install the .deb package or run the universal AppImage.',
         gate_t: 'First-Launch Note (macOS Gatekeeper)',
         gate_1: 'BeagleDB is a free independent project without an Apple Developer notarization certificate yet, so macOS may display a security warning on first launch.',
         gate_2: 'Open System Settings → Privacy & Security, scroll down and click Open Anyway (or run in Terminal: xattr -cr /Applications/BeagleDB.app).',
         gate_3: 'All future updates preserve your saved connections, Keychain passwords and SQL queries automatically.',
+        linux_t: 'Linux Installation (Ubuntu, Debian, Mint, Fedora, Arch)',
+        linux_1: 'Ubuntu / Debian / Linux Mint (.deb): double-click the .deb package or run: sudo apt install ./BeagleDB-1.0.0-amd64.deb',
+        linux_2: 'Any Linux distro (.AppImage): make executable and launch: chmod +x BeagleDB-1.0.0-x86_64.AppImage && ./BeagleDB-1.0.0-x86_64.AppImage',
+        linux_3: 'On Ubuntu 24.04+, if AppImage asks for FUSE, run sudo apt install libfuse2t64 or simply install the .deb package.',
         don_title: '❤️ Support BeagleDB & Join the Community',
         don_sub: 'BeagleDB is 100% free and unlimited. If it saves you time every day, support ongoing development & the upcoming Windows release via PayPal, or click Watch → Releases & Discussions on GitHub to get email updates!',
         amt_custom: 'Custom',
@@ -667,8 +703,8 @@
       if (!meta) return;
       var ver = meta.getAttribute('data-version') || 'v1.0.0';
       meta.textContent = currentLang === 'it'
-        ? 'Versione ' + ver + ' • macOS Apple Silicon (M1–M4) & Intel (x64) • Versione Windows in arrivo'
-        : 'Version ' + ver + ' • macOS Apple Silicon (M1–M4) & Intel (x64) • Windows version coming soon';
+        ? 'Versione ' + ver + ' • macOS (Apple Silicon & Intel) & Linux (AppImage / .deb) • Versione Windows in arrivo'
+        : 'Version ' + ver + ' • macOS (Apple Silicon & Intel) & Linux (AppImage / .deb) • Windows version coming soon';
     }
 
     function applyLang(lang) {

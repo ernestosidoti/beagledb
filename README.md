@@ -5,13 +5,13 @@
 <h1 align="center">BeagleDB 🐶</h1>
 
 <p align="center">
-  <strong>Fast, Free Multi-Engine Database Client for macOS</strong><br/>
+  <strong>Fast, Free Multi-Engine Database Client for macOS &amp; Linux</strong><br/>
   MySQL • MariaDB • PostgreSQL • SQLite • SQL Server • MongoDB • Redis
 </p>
 
 <p align="center">
   <a href="https://ernestosidoti.github.io/beagledb/"><strong>🌐 Official Website</strong></a> •
-  <a href="https://github.com/ernestosidoti/beagledb/releases/latest"><strong>⬇ Download v1.0.0 (.dmg)</strong></a> •
+  <a href="https://github.com/ernestosidoti/beagledb/releases/latest"><strong>⬇ Download v1.0.0 (macOS &amp; Linux)</strong></a> •
   <a href="https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html"><strong>📖 Online Manual (EN / IT)</strong></a> •
   <a href="https://github.com/ernestosidoti/beagledb/discussions"><strong>💬 Community &amp; Forum</strong></a> •
   <a href="https://paypal.me/sidoti/10"><strong>❤️ Support via PayPal</strong></a>
@@ -32,11 +32,15 @@
 - **Fast Migration from Navicat**: Import `.ncx` connections, AES-256-GCM encrypted connection bundles, and `.sql` query folders.
 - **Automatic Update Notifier**: Built-in notification and direct `.dmg` download whenever a new version is released.
 
-### ⬇ Download & Installation (macOS)
+### ⬇ Download & Installation (macOS & Linux)
 
-1. Download **`BeagleDB-1.0.0-arm64.dmg`** from [**Releases**](https://github.com/ernestosidoti/beagledb/releases/latest) *(Apple Silicon — Windows build coming soon)*.
-2. Open the `.dmg` and drag **BeagleDB** into **Applications**.
-3. On first launch, if macOS displays a Gatekeeper notice (free independent app without Apple notarization yet): open **System Settings → Privacy & Security → Open Anyway** (or run `xattr -cr /Applications/BeagleDB.app`).
+- **macOS Apple Silicon (M1–M4):** [`BeagleDB-1.0.0-arm64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-arm64.dmg)
+- **macOS Intel (x64):** [`BeagleDB-1.0.0-x64.dmg`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x64.dmg)
+- **Linux Ubuntu / Debian / Mint (`.deb`):** [`BeagleDB-1.0.0-amd64.deb`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-amd64.deb) → `sudo apt install ./BeagleDB-1.0.0-amd64.deb`
+- **Linux Universal (`.AppImage`):** [`BeagleDB-1.0.0-x86_64.AppImage`](https://github.com/ernestosidoti/beagledb/releases/download/v1.0.0/BeagleDB-1.0.0-x86_64.AppImage) → `chmod +x BeagleDB-1.0.0-x86_64.AppImage && ./BeagleDB-1.0.0-x86_64.AppImage`
+- *(Windows build coming soon)*
+
+On macOS first launch, if Gatekeeper displays a notice: open **System Settings → Privacy & Security → Open Anyway** (or run `xattr -cr /Applications/BeagleDB.app`).
 
 ### 💬 Community, Updates & Support
 
@@ -48,10 +52,10 @@
 
 ## 🇮🇹 Italiano
 
-**BeagleDB** è un client database desktop **veloce, familiare e 100% gratuito** per macOS (versione Windows in arrivo), senza abbonamenti né limitazioni.
+**BeagleDB** è un client database desktop **veloce, familiare e 100% gratuito** per **macOS (Apple Silicon & Intel)** e **Linux (`.deb` / `.AppImage`)** *(versione Windows in arrivo)*, senza abbonamenti né limitazioni.
 
 - **7 motori nativi**: MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis.
 - **Export & Import Wizard (10 formati)**: Excel (`.xlsx`/`.xls`), Apache Parquet, DBase (`.dbf`), CSV, TXT, JSON, XML, HTML e SQL con creazione automatica di nuove tabelle.
-- **Griglia virtualizzata a 60fps** per tabelle da milioni di righe, **Tunnel SSH2 + Portachiavi macOS**, **Modalità Web / Tailscale**, **migrazione rapida da Navicat** e **notifiche automatiche di aggiornamento**.
-- **Installazione**: scarica `BeagleDB-1.0.0-arm64.dmg` da [Releases](https://github.com/ernestosidoti/beagledb/releases/latest), trascina in Applicazioni e al primo avvio consenti da *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque*.
+- **Griglia virtualizzata a 60fps** per tabelle da milioni di righe, **Tunnel SSH2 + Portachiavi**, **Modalità Web / Tailscale**, **migrazione rapida da Navicat** e **notifiche automatiche di aggiornamento**.
+- **Installazione**: scarica il pacchetto per il tuo sistema da [Releases](https://github.com/ernestosidoti/beagledb/releases/latest) (`.dmg` su macOS, `.deb` o `.AppImage` su Linux).
 - **Community & Supporto**: [Forum GitHub Discussions](https://github.com/ernestosidoti/beagledb/discussions) • [Manuale Online](https://ernestosidoti.github.io/beagledb/BeagleDB-Manual.html) • [Supporta su PayPal](https://paypal.me/sidoti/10).
