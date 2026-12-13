@@ -381,9 +381,12 @@
 
         <div class="hero-cta">
           <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary">
-            ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">Scarica BeagleDB per macOS (.dmg)</span>
+            ⬇ <span id="heroDownloadLabel" data-i18n="btn_download">Download for Apple Silicon (M1–M4)</span>
           </a>
-          <a href="./BeagleDB-Manual.html" class="btn btn-secondary" data-i18n="btn_manual">📖 Manuale Online (IT / EN)</a>
+          <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-secondary">
+            ⬇ <span data-i18n="btn_download_intel">Download for Intel Mac (.dmg)</span>
+          </a>
+          <a href="./BeagleDB-Manual.html" class="btn btn-secondary" data-i18n="btn_manual">📖 Online Manual (EN / IT)</a>
           <a href="https://github.com/ernestosidoti/beagledb/discussions" target="_blank" rel="noopener" class="btn btn-secondary" data-i18n="btn_forum">💬 Community &amp; Forum</a>
         </div>
         <div id="releaseMeta" class="hero-meta" data-i18n="hero_meta">
@@ -516,20 +519,23 @@
   </footer>
 
   <script>
-    // 1. Dynamic latest release lookup from GitHub Releases API
+    // 1. Dynamic latest release lookup from GitHub Releases API (Apple Silicon + Intel Mac)
     fetch('https://api.github.com/repos/ernestosidoti/beagledb/releases/latest')
       .then(function(r) { return r.ok ? r.json() : null; })
       .then(function(rel) {
         if (!rel || !rel.tag_name) return;
-        var dmg = (rel.assets || []).find(function(a) { return /\.dmg$/i.test(a.name); });
-        var dlUrl = dmg ? dmg.browser_download_url : rel.html_url;
+        var assets = rel.assets || [];
+        var armDmg = assets.find(function(a) { return /arm64.*\.dmg$/i.test(a.name); }) || assets.find(function(a) { return /\.dmg$/i.test(a.name); });
+        var x64Dmg = assets.find(function(a) { return /x64.*\.dmg$/i.test(a.name); });
         var heroBtn = document.getElementById('heroDownloadBtn');
+        var intelBtn = document.getElementById('heroDownloadIntelBtn');
         var navBtn = document.getElementById('navDownload');
         var meta = document.getElementById('releaseMeta');
-        if (heroBtn && dlUrl) heroBtn.href = dlUrl;
-        if (navBtn && dlUrl) navBtn.href = dlUrl;
+        if (heroBtn && armDmg) heroBtn.href = armDmg.browser_download_url;
+        if (navBtn && armDmg) navBtn.href = armDmg.browser_download_url;
+        if (intelBtn && x64Dmg) intelBtn.href = x64Dmg.browser_download_url;
         if (meta) {
-          var mb = dmg && dmg.size ? ' • ' + Math.round(dmg.size / 1048576) + ' MB' : '';
+          var mb = armDmg && armDmg.size ? ' • ' + Math.round(armDmg.size / 1048576) + ' MB' : '';
           meta.setAttribute('data-version', rel.tag_name + mb);
           updateMetaText();
         }
@@ -571,10 +577,11 @@
         nav_forum: 'Community & Forum',
         nav_support: 'Supporta',
         nav_dl: 'Scarica',
-        hero_badge: '100% Gratuito • Senza Abbonamenti • macOS Apple Silicon',
+        hero_badge: '100% Gratuito • Senza Abbonamenti • macOS Apple Silicon & Intel',
         hero_title: 'Il client database veloce e gratuito che conosci già.',
         hero_sub: "Gestisci MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con un'interfaccia nativa curata, Export/Import diretto Excel & Parquet, tunnel SSH2 e accesso remoto Web/Tailscale.",
-        btn_download: 'Scarica BeagleDB per macOS (.dmg)',
+        btn_download: 'Scarica per Apple Silicon (M1–M4)',
+        btn_download_intel: 'Scarica per Mac Intel (.dmg)',
         btn_manual: '📖 Manuale Online (IT / EN)',
         btn_forum: '💬 Community & Forum',
         tab_wb: 'Workbench & Oggetti',
@@ -615,10 +622,11 @@
         nav_forum: 'Community & Forum',
         nav_support: 'Support',
         nav_dl: 'Download',
-        hero_badge: '100% Free • Zero Subscriptions • macOS Apple Silicon',
+        hero_badge: '100% Free • Zero Subscriptions • macOS Apple Silicon & Intel',
         hero_title: 'The fast, free database client that feels right at home.',
         hero_sub: 'Manage MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB and Redis with a native-feeling UI, direct Excel & Parquet Export/Import, SSH2 tunnels and Web/Tailscale remote mode.',
-        btn_download: 'Download BeagleDB for macOS (.dmg)',
+        btn_download: 'Download for Apple Silicon (M1–M4)',
+        btn_download_intel: 'Download for Intel Mac (.dmg)',
         btn_manual: '📖 Online Manual (IT / EN)',
         btn_forum: '💬 Community & Forum',
         tab_wb: 'Workbench & Objects',
@@ -659,8 +667,8 @@
       if (!meta) return;
       var ver = meta.getAttribute('data-version') || 'v1.0.0';
       meta.textContent = currentLang === 'it'
-        ? 'Versione ' + ver + ' • macOS Apple Silicon (ARM64) • Versione Windows in arrivo'
-        : 'Version ' + ver + ' • macOS Apple Silicon (ARM64) • Windows version coming soon';
+        ? 'Versione ' + ver + ' • macOS Apple Silicon (M1–M4) & Intel (x64) • Versione Windows in arrivo'
+        : 'Version ' + ver + ' • macOS Apple Silicon (M1–M4) & Intel (x64) • Windows version coming soon';
     }
 
     function applyLang(lang) {
