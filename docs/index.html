@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BeagleDB — Client Database Multi-Motore Gratuito per macOS</title>
-  <meta name="description" content="BeagleDB è un client database desktop gratuito, veloce e senza limiti per macOS: MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB e Redis con Export/Import Excel e Parquet, Tunnel SSH2 e modalità Web/Tailscale." />
+  <title>BeagleDB — Fast, Free Multi-Engine Database Client for macOS</title>
+  <meta name="description" content="BeagleDB is a fast, free, unlimited multi-engine desktop database client for macOS: MySQL, MariaDB, PostgreSQL, SQLite, SQL Server, MongoDB and Redis with Excel & Parquet Export/Import, SSH2 tunnels and Web/Tailscale mode." />
   <link rel="icon" type="image/png" href="./assets/beagledb-icon.png" />
   <style>
     :root {
@@ -361,7 +361,7 @@
         <a href="#support" data-i18n="nav_support">Supporta</a>
       </div>
       <div class="nav-actions">
-        <button id="langToggle" class="lang-btn">EN</button>
+        <button id="langToggle" class="lang-btn">IT</button>
         <a id="navDownload" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;" data-i18n="nav_dl">Scarica</a>
       </div>
     </div>
@@ -402,14 +402,14 @@
 
         <div class="showcase">
           <div class="shot-tabs">
-            <button class="shot-tab active" data-shot="./assets/01-workbench.png" data-i18n="tab_wb">Workbench &amp; Oggetti</button>
-            <button class="shot-tab" data-shot="./assets/05-data-grid.png" data-i18n="tab_grid">Griglia Dati &amp; Filtri</button>
-            <button class="shot-tab" data-shot="./assets/06-sql-editor.png" data-i18n="tab_sql">Editor SQL</button>
-            <button class="shot-tab" data-shot="./assets/07-table-designer.png" data-i18n="tab_design">Designer Tabelle</button>
-            <button class="shot-tab" data-shot="./assets/08-backup-import.png" data-i18n="tab_imp">Backup &amp; Import</button>
+            <button class="shot-tab active" data-shot-file="01-workbench.png" data-i18n="tab_wb">Workbench &amp; Objects</button>
+            <button class="shot-tab" data-shot-file="05-data-grid.png" data-i18n="tab_grid">Data Grid &amp; Filters</button>
+            <button class="shot-tab" data-shot-file="06-sql-editor.png" data-i18n="tab_sql">SQL Editor</button>
+            <button class="shot-tab" data-shot-file="07-table-designer.png" data-i18n="tab_design">Table Designer</button>
+            <button class="shot-tab" data-shot-file="08-backup-import.png" data-i18n="tab_imp">Backup &amp; Import</button>
           </div>
           <div class="shot-frame">
-            <img id="shotImg" src="./assets/01-workbench.png" alt="BeagleDB Screenshot" />
+            <img id="shotImg" src="./assets/en/01-workbench.png" alt="BeagleDB Screenshot" />
           </div>
         </div>
       </div>
@@ -536,12 +536,18 @@
       })
       .catch(function() {});
 
-    // 2. Screenshot tabs
+    // 2. Screenshot tabs (localized EN / IT assets)
+    var currentShotFile = '01-workbench.png';
+    function updateShotImg() {
+      var prefix = currentLang === 'en' ? './assets/en/' : './assets/';
+      document.getElementById('shotImg').src = prefix + currentShotFile;
+    }
     document.querySelectorAll('.shot-tab').forEach(function(btn) {
       btn.addEventListener('click', function() {
         document.querySelectorAll('.shot-tab').forEach(function(b) { b.classList.remove('active'); });
         btn.classList.add('active');
-        document.getElementById('shotImg').src = btn.getAttribute('data-shot');
+        currentShotFile = btn.getAttribute('data-shot-file');
+        updateShotImg();
       });
     });
 
@@ -555,8 +561,8 @@
       });
     });
 
-    // 4. Bilingual IT / EN toggle
-    var currentLang = 'it';
+    // 4. Bilingual EN (primary) / IT toggle
+    var currentLang = 'en';
     var I18N = {
       it: {
         nav_features: 'Funzionalità',
@@ -665,13 +671,17 @@
         var k = el.getAttribute('data-i18n');
         if (dict[k]) el.textContent = dict[k];
       });
-      document.getElementById('langToggle').textContent = lang === 'it' ? 'EN' : 'IT';
+      document.getElementById('langToggle').textContent = lang === 'en' ? 'IT' : 'EN';
       updateMetaText();
+      updateShotImg();
     }
 
     document.getElementById('langToggle').addEventListener('click', function() {
-      applyLang(currentLang === 'it' ? 'en' : 'it');
+      applyLang(currentLang === 'en' ? 'it' : 'en');
     });
+
+    // Initialize default English UI immediately
+    applyLang('en');
   </script>
 </body>
 </html>
