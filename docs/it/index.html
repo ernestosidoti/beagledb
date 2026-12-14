@@ -502,7 +502,7 @@
       </div>
       <div class="nav-actions">
         <a href="../" hreflang="en" class="lang-btn" title="English Version">EN</a>
-        <a id="navDownload" href="https://github.com/ernestosidoti/beagledb/releases/latest" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Scarica</a>
+        <a id="navDownload" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/mac-arm64?lang=it&amp;src=site" class="btn btn-primary" style="padding: 8px 14px; font-size: 13px;">Scarica</a>
       </div>
     </div>
   </nav>
@@ -520,22 +520,22 @@
         </p>
 
         <div class="hero-cta">
-          <a id="heroDownloadBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-arm64.dmg" class="btn btn-primary">
+          <a id="heroDownloadBtn" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/mac-arm64?lang=it&amp;src=site" class="btn btn-primary">
             ⬇ <span id="heroDownloadLabel">macOS Apple Silicon (M1–M4)</span>
           </a>
-          <a id="heroDownloadIntelBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x64.dmg" class="btn btn-secondary">
+          <a id="heroDownloadIntelBtn" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/mac-intel?lang=it&amp;src=site" class="btn btn-secondary">
             ⬇ <span>macOS Intel (.dmg)</span>
           </a>
-          <a id="heroDownloadWinBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-Setup-x64.exe" class="btn btn-secondary">
+          <a id="heroDownloadWinBtn" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/win?lang=it&amp;src=site" class="btn btn-secondary">
             🪟 <span>Windows (.exe)</span>
           </a>
-          <a id="heroDownloadSnapBtn" href="https://snapcraft.io/beagledb" target="_blank" rel="noopener" class="btn btn-secondary">
+          <a id="heroDownloadSnapBtn" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/linux-snap?lang=it&amp;src=site" target="_blank" rel="noopener" class="btn btn-secondary">
             🐧 <span>Ubuntu Snap Store</span>
           </a>
-          <a id="heroDownloadLinuxDebBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-amd64.deb" class="btn btn-secondary">
+          <a id="heroDownloadLinuxDebBtn" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/linux-deb?lang=it&amp;src=site" class="btn btn-secondary">
             🐧 <span>Linux (.deb)</span>
           </a>
-          <a id="heroDownloadLinuxAppImageBtn" href="https://github.com/ernestosidoti/beagledb/releases/download/v1.0.1/BeagleDB-1.0.1-x86_64.AppImage" class="btn btn-secondary">
+          <a id="heroDownloadLinuxAppImageBtn" href="https://beagledb-tracker.ernestosidoti.workers.dev/dl/linux-appimage?lang=it&amp;src=site" class="btn btn-secondary">
             🐧 <span>Linux (.AppImage)</span>
           </a>
           <a href="../BeagleDB-Manual.html" class="btn btn-secondary">📖 Manuale Online (IT / EN)</a>
@@ -803,35 +803,26 @@
   </footer>
 
   <script>
+    (function() {
+      var navBtn = document.getElementById('navDownload');
+      if (navBtn) {
+        var ua = (navigator.platform || '') + ' ' + (navigator.userAgent || '');
+        var slug = /win/i.test(ua) ? 'win' : (/linux/i.test(ua) ? 'linux-deb' : 'mac-arm64');
+        navBtn.href = 'https://beagledb-tracker.ernestosidoti.workers.dev/dl/' + slug + '?lang=it&src=site';
+      }
+      if (document.referrer) {
+        var refParam = '&ref=' + encodeURIComponent(document.referrer.slice(0, 140));
+        document.querySelectorAll('a[href*="beagledb-tracker.ernestosidoti.workers.dev/dl/"]').forEach(function(a) {
+          a.href = a.href + refParam;
+        });
+      }
+    })();
+
     fetch('https://api.github.com/repos/ernestosidoti/beagledb/releases/latest')
       .then(function(r) { return r.ok ? r.json() : null; })
       .then(function(rel) {
         if (!rel || !rel.tag_name) return;
-        var assets = rel.assets || [];
-        var armDmg = assets.find(function(a) { return /arm64.*\.dmg$/i.test(a.name); }) || assets.find(function(a) { return /\.dmg$/i.test(a.name); });
-        var x64Dmg = assets.find(function(a) { return /x64.*\.dmg$/i.test(a.name); });
-        var winExe = assets.find(function(a) { return /\.exe$/i.test(a.name); });
-        var linuxAppImage = assets.find(function(a) { return /\.AppImage$/i.test(a.name); });
-        var linuxDeb = assets.find(function(a) { return /\.deb$/i.test(a.name); });
-        var heroBtn = document.getElementById('heroDownloadBtn');
-        var intelBtn = document.getElementById('heroDownloadIntelBtn');
-        var winBtn = document.getElementById('heroDownloadWinBtn');
-        var linuxAppBtn = document.getElementById('heroDownloadLinuxAppImageBtn');
-        var linuxDebBtn = document.getElementById('heroDownloadLinuxDebBtn');
-        var navBtn = document.getElementById('navDownload');
         var meta = document.getElementById('releaseMeta');
-        if (heroBtn && armDmg) heroBtn.href = armDmg.browser_download_url;
-        if (intelBtn && x64Dmg) intelBtn.href = x64Dmg.browser_download_url;
-        if (winBtn && winExe) winBtn.href = winExe.browser_download_url;
-        if (linuxAppBtn && linuxAppImage) linuxAppBtn.href = linuxAppImage.browser_download_url;
-        if (linuxDebBtn && linuxDeb) linuxDebBtn.href = linuxDeb.browser_download_url;
-        if (navBtn) {
-          var ua = (navigator.platform || '') + ' ' + (navigator.userAgent || '');
-          if (/win/i.test(ua) && winExe) navBtn.href = winExe.browser_download_url;
-          else if (/linux/i.test(ua) && linuxDeb) navBtn.href = linuxDeb.browser_download_url;
-          else if (/linux/i.test(ua) && linuxAppImage) navBtn.href = linuxAppImage.browser_download_url;
-          else if (armDmg) navBtn.href = armDmg.browser_download_url;
-        }
         if (meta) {
           meta.textContent = 'Versione ' + rel.tag_name + ' • macOS (Firmato e Notarizzato Apple) • Windows (x64) • Linux (Snap / .deb / .AppImage)';
         }
@@ -855,7 +846,7 @@
       });
     });
 
-    // Tracciamento GA4 Download per tipologia e OS (con nazione automatica in GA4)
+    // Tracciamento GA4 Download per tipologia e OS (notifica Telegram gestita dal Worker /dl/)
     (function() {
       var tracked = [
         { id: 'heroDownloadBtn', event: 'download_macos_arm64', type: 'macos_arm64_dmg', os: 'macOS' },
@@ -870,25 +861,15 @@
         var el = document.getElementById(item.id);
         if (!el) return;
         el.addEventListener('click', function() {
-          var href = el.getAttribute('href') || '';
-          var fileName = href.split('/').pop() || item.type;
+          if (typeof gtag !== 'function') return;
           var params = {
             installer_type: item.type,
             os_family: item.os,
-            file_name: fileName,
             page_lang: 'it',
             transport_type: 'beacon'
           };
-          if (typeof gtag === 'function') {
-            gtag('event', 'beagledb_download', params);
-            gtag('event', item.event, params);
-          }
-          try {
-            var body = JSON.stringify({ type: item.type, os: item.os, file: fileName, lang: 'it', ref: document.referrer || '' });
-            var url = 'https://beagledb-tracker.ernestosidoti.workers.dev/track';
-            if (navigator.sendBeacon) navigator.sendBeacon(url, body);
-            else fetch(url, { method: 'POST', body: body, keepalive: true, mode: 'cors' }).catch(function() {});
-          } catch (e) {}
+          gtag('event', 'beagledb_download', params);
+          gtag('event', item.event, params);
         });
       });
       var paypal = document.getElementById('paypalBtn');
